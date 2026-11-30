@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enterprise AI Solution Studio - Concept by Profi Stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070d1a;--bg2:#0c1426;--panel:#111b30;--panel2:#16223b;--line:#233252;--tx:#e8eefb;--mut:#8b9bbd;--blue:#3b82f6;--cyan:#22d3ee;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#10264d55,transparent),var(--bg);color:var(--tx);font-size:14px;line-height:1.5;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}
+input,select,textarea{font:inherit;color:var(--tx);background:#0a1226;border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3b82f633}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
+h1{font-size:30px;letter-spacing:-.02em;line-height:1.15}h2{font-size:20px;letter-spacing:-.01em}h3{font-size:15px}
+.mut{color:var(--mut)}.sm{font-size:12px}.grad{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.app{display:flex;min-height:100vh}
+.side{width:248px;flex:none;background:linear-gradient(180deg,#0b1327,#080e1d);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:10px;align-items:center;padding:4px 8px 16px;font-weight:700}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-style:normal;color:#04101f;font-weight:800}
+.navg{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#5d6e93;margin:16px 10px 6px}
+.nav{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;text-align:left;padding:8px 10px;border-radius:9px;color:#b5c2de;transition:.15s}
+.nav:hover{background:#16223b}.nav.on{background:linear-gradient(90deg,#1d3a73,#12284f);color:#fff;box-shadow:inset 2px 0 var(--cyan)}
+.nav.lock{opacity:.4}
+.main{flex:1;min-width:0}
+.top{display:flex;gap:12px;align-items:center;padding:12px 28px;border-bottom:1px solid var(--line);background:#0a1224cc;backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+.top .sp{flex:1}.top input{max-width:300px}.top select{width:auto}
+.tag{font-size:11px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.tag.b{border-color:#3b82f666;color:#8fb7ff;background:#3b82f61a}.tag.ok{border-color:#34d39955;color:var(--ok);background:#34d3991a}.tag.w{border-color:#fbbf2455;color:var(--warn);background:#fbbf241a}.tag.r{border-color:#f8717155;color:var(--bad);background:#f871711a}.tag.c{border-color:#22d3ee55;color:var(--cyan);background:#22d3ee14}
+.page{padding:28px;max-width:1400px;margin:0 auto;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.head{margin-bottom:22px}.head p{color:var(--mut);margin-top:6px}
+.card{background:linear-gradient(180deg,var(--panel),#0e1729);border:1px solid var(--line);border-radius:var(--r);padding:18px;transition:.2s}
+.card.hv:hover{transform:translateY(-3px);border-color:#3b82f688;box-shadow:0 12px 30px #0006}
+.g{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+@media(max-width:1100px){.g3,.g4,.g6{grid-template-columns:repeat(2,1fr)}.side{width:200px}}
+@media(max-width:760px){.app{flex-direction:column}.side{width:100%;height:auto;position:static}.g2,.g3,.g4,.g6{grid-template-columns:1fr}.page{padding:16px}.top{padding:10px 14px;flex-wrap:wrap}}
+.kpi .v{font-size:26px;font-weight:700;margin-top:4px}.kpi .d{font-size:12px;color:var(--ok)}
+.btn{border:1px solid var(--line);background:#14213a;padding:8px 14px;border-radius:10px;font-weight:500;transition:.15s;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--blue);background:#182a4d}
+.btn.p{background:linear-gradient(90deg,var(--blue),#0ea5c9);border:0;color:#04101f;font-weight:600}.btn.p:hover{filter:brightness(1.1)}
+.btn.ok{border-color:#34d39966;color:var(--ok)}.btn.bad{border-color:#f8717166;color:var(--bad)}.btn.s{padding:5px 10px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #1a2744;font-size:13px}th{color:var(--mut);font-weight:500;font-size:12px}
+tr.hv:hover{background:#14213a}
+.bar{height:7px;background:#1a2744;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:9px;transition:width .6s}
+.banner{background:#fbbf2410;border:1px solid #fbbf2440;color:#f3d489;border-radius:10px;padding:8px 12px;font-size:12px;margin-bottom:16px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tabs button{background:none;border:1px solid var(--line);border-radius:99px;padding:5px 13px;color:var(--mut)}.tabs button.on{background:#1d3a73;color:#fff;border-color:var(--blue)}
+.modalbg{position:fixed;inset:0;background:#02060fb0;backdrop-filter:blur(4px);display:grid;place-items:center;z-index:50;animation:fade .2s}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;width:min(860px,94vw);max-height:90vh;overflow:auto;padding:24px;animation:pop .25s}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:340px;background:var(--panel);border-left:1px solid var(--line);z-index:40;padding:20px;overflow:auto;animation:slide .25s}
+@keyframes slide{from{transform:translateX(100%)}to{transform:none}}
+#toasts{position:fixed;right:18px;bottom:18px;z-index:99;display:flex;flex-direction:column;gap:8px}
+.toast{background:#13213c;border:1px solid var(--line);border-left:3px solid var(--cyan);padding:10px 14px;border-radius:10px;animation:slide .25s;max-width:340px}.toast.e{border-left-color:var(--bad)}.toast.s{border-left-color:var(--ok)}
+.pii{padding:1px 6px;border-radius:5px;background:#f8717122;color:#fca5a5;border:1px dashed #f8717166;transition:.4s}
+.tok{padding:1px 6px;border-radius:5px;background:#22d3ee1a;color:var(--cyan);border:1px solid #22d3ee55;font-family:ui-monospace,monospace;font-size:12px}
+.doc{background:#0a1226;border:1px solid var(--line);border-radius:12px;padding:16px;position:relative;overflow:hidden;line-height:1.9;min-height:220px}
+.scan::after{content:"";position:absolute;left:0;right:0;height:46px;background:linear-gradient(180deg,transparent,#22d3ee44,transparent);animation:scan 1.4s linear infinite}
+@keyframes scan{from{top:-46px}to{top:100%}}
+.skel{background:linear-gradient(90deg,#14203a,#1d2d50,#14203a);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:8px;height:14px;margin:8px 0}
+@keyframes sh{to{background-position:-200% 0}}
+.step{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:9px;border:1px solid transparent;color:var(--mut);transition:.3s}
+.step b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#1a2744;font-size:11px;flex:none}
+.step.act{border-color:#22d3ee66;color:#fff;background:#22d3ee10}.step.act b{background:var(--cyan);color:#04101f;animation:pulse 1s infinite}
+.step.done{color:var(--tx)}.step.done b{background:var(--ok);color:#04101f}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #22d3ee33}}
+.canvas{position:relative;height:520px;background:radial-gradient(#1b2a4a 1px,transparent 1px) 0 0/22px 22px,#0a1226;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.canvas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flow{stroke:#3b82f6;stroke-width:2;fill:none;stroke-dasharray:6 6;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-12}}
+.node{position:absolute;width:150px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 11px;cursor:grab;user-select:none;touch-action:none;transition:box-shadow .2s,border-color .2s}
+.node.sel{border-color:var(--blue)}.node.run{border-color:var(--cyan);box-shadow:0 0 0 4px #22d3ee33,0 0 24px #22d3ee55}.node.fin{border-color:var(--ok)}.node.off{opacity:.4}
+.node small{color:var(--mut);display:block;font-size:11px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding:20px 0 40px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid #22d3ee44;color:var(--cyan);font-size:12px;margin-bottom:16px;background:#22d3ee10}
+.chat{height:340px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.msg{padding:10px 13px;border-radius:12px;max-width:85%}.msg.u{align-self:flex-end;background:#1d3a73}.msg.a{background:#14213a;border:1px solid var(--line)}
+.sw{position:relative;width:38px;height:21px;background:#233252;border-radius:99px;border:0;flex:none;transition:.2s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--blue)}.sw.on::after{left:20px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.leg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+.ch text{fill:#8b9bbd;font-size:10px}.ch .ln{stroke:var(--c);fill:none;stroke-width:2.5;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ch rect.b{transform-origin:bottom;transform-box:fill-box;animation:grow .8s both}
+@keyframes grow{from{transform:scaleY(0)}}
+.ch rect.b:hover,.ch circle:hover{filter:brightness(1.4)}
+.foot{border-top:1px solid var(--line);padding:16px 28px;color:var(--mut);font-size:12px}
+.hl{border:1px solid #22d3ee55;box-shadow:0 0 0 3px #22d3ee22}
+
+/* ===== v2 polish ===== */
+body::before{content:"";position:fixed;inset:0;z-index:-3;background-image:linear-gradient(#1b2a4a22 1px,transparent 1px),linear-gradient(90deg,#1b2a4a22 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%)}
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(100px);opacity:.32;animation:aur 20s ease-in-out infinite}
+.aurora i:nth-child(1){width:560px;height:560px;background:#2563eb;left:-140px;top:-100px}
+.aurora i:nth-child(2){width:480px;height:480px;background:#06b6d4;right:-120px;top:24%;animation-delay:-7s}
+.aurora i:nth-child(3){width:520px;height:520px;background:#7c3aed;left:38%;bottom:-220px;animation-delay:-13s;opacity:.22}
+@keyframes aur{50%{transform:translate(70px,50px) scale(1.18)}}
+#cg{position:fixed;width:460px;height:460px;border-radius:50%;pointer-events:none;background:radial-gradient(#22d3ee16,transparent 62%);transform:translate(-50%,-50%);z-index:-1;transition:left .15s,top .15s}
+#sp{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#3b82f6,#22d3ee,#a78bfa);z-index:120;box-shadow:0 0 10px #22d3ee}
+.page{animation:pageIn .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.card{position:relative;overflow:hidden;background:linear-gradient(180deg,#121d34d9,#0d1628d9);backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff0a inset,0 10px 30px #0000003a}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),#22d3ee1f,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.card.hv::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 62%,#22d3ee,#3b82f6,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none;animation:spin 3.5s linear infinite}
+.card.hv:hover::after{opacity:1}
+@keyframes spin{to{--a:360deg}}
+.rv{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.done{transition:transform .25s,border-color .25s,box-shadow .25s,opacity .3s;transition-delay:0s!important}
+.kpi:hover{transform:translateY(-3px)}
+.kpi .v{background:linear-gradient(90deg,#fff,#9fc3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.spk{width:84px;height:24px}.spk path{fill:none;stroke:#22d3ee;stroke-width:2;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;animation:draw 1.6s .3s forwards}
+.btn{position:relative;overflow:hidden}
+.btn:active{transform:scale(.96)}
+.btn.p{box-shadow:0 0 0 0 #22d3ee55,0 6px 20px #0ea5c933;animation:glowp 3s ease-in-out infinite}
+@keyframes glowp{50%{box-shadow:0 0 0 7px #22d3ee00,0 6px 28px #22d3ee55}}
+.rip{position:absolute;border-radius:50%;background:#ffffff55;transform:scale(0);animation:rip .6s forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.grad{background-image:linear-gradient(90deg,#3b82f6,#22d3ee,#a78bfa,#3b82f6);background-size:250% 100%;animation:gshift 6s linear infinite}
+@keyframes gshift{to{background-position:250% 0}}
+.logo i{animation:logoglow 3s ease-in-out infinite}
+@keyframes logoglow{50%{box-shadow:0 0 22px #22d3ee88}}
+.nav span:first-child{display:inline-block;transition:.25s}.nav:hover{transform:translateX(3px)}.nav:hover span:first-child{transform:scale(1.25) rotate(-8deg);color:var(--cyan)}
+.nav.on{animation:navon .4s}
+@keyframes navon{from{background-position:-100px}}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;animation:ping 1.6s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #34d39999}100%{box-shadow:0 0 0 10px #34d39900}}
+.caret{display:inline-block;width:2px;height:1em;background:var(--cyan);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scr{color:var(--cyan)!important}
+.bar i{position:relative;overflow:hidden}.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:shim 1.8s infinite}
+@keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.toast{position:relative;overflow:hidden;transition:.3s;display:flex;gap:8px;align-items:center;backdrop-filter:blur(10px)}
+.tbar{position:absolute;left:0;bottom:0;height:2px;background:var(--cyan);width:100%;animation:tb 3.2s linear forwards}@keyframes tb{to{width:0}}
+.bell.shake{animation:shake .6s}@keyframes shake{20%{transform:rotate(-18deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}}
+.feedi{animation:feedin .45s cubic-bezier(.2,.7,.2,1);font-size:13px}
+@keyframes feedin{from{opacity:0;transform:translateX(-18px)}}
+.rg{animation:ringin 1.5s .2s cubic-bezier(.2,.7,.2,1) both}@keyframes ringin{from{stroke-dasharray:0 214}}
+.node:hover{border-color:#3b82f6;transform:translateY(-2px)}
+.node.run{animation:nodepulse 1s infinite}@keyframes nodepulse{50%{box-shadow:0 0 0 9px #22d3ee11,0 0 34px #22d3ee88}}
+#wires.hot .flow{stroke:#22d3ee;stroke-width:3;filter:drop-shadow(0 0 5px #22d3ee);animation-duration:.35s}
+.ch .ar{opacity:0;animation:fadein 1s .7s forwards}@keyframes fadein{to{opacity:1}}
+.ch circle{transition:r .2s}.ch circle:hover{r:7}
+.chd circle{animation:dd 1.3s cubic-bezier(.2,.7,.2,1) both}@keyframes dd{from{stroke-dasharray:0 400}}
+.herowrap{position:relative;margin:-28px -28px 0;padding:28px 28px 0;overflow:hidden}
+.herowrap canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.herowrap .hero{position:relative;z-index:1;padding:50px 0 50px}
+.floaty{animation:bob 6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-12px)}}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;margin:6px 0 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq>div{display:flex;gap:44px;width:max-content;animation:mq 34s linear infinite;color:#6f81a8;font-weight:600;letter-spacing:.04em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.flowl{position:relative}.flowl::before{content:"";position:absolute;left:8%;right:8%;top:32px;height:2px;background:linear-gradient(90deg,#3b82f6,#22d3ee);transform-origin:left;animation:lineg 2.4s .4s both;opacity:.5}
+@keyframes lineg{from{transform:scaleX(0)}}
+.snum{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3b82f6,#22d3ee);color:#04101f;font-weight:800;position:relative;z-index:1;margin-bottom:10px}
+.cta{position:relative;border:0!important;background:linear-gradient(135deg,#102a5c,#0b3a52)!important}
+.mm{font-size:16px;padding:18px;border:1px dashed #233252;border-radius:12px;background:#0a1226aa}
+.badge3{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:var(--mut)}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#233252;border-radius:9px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div><div id="cg"></div><div id="sp"></div>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <div class="top" id="top"></div>
+    <div id="view"></div>
+    <div class="foot">Product Concept by Profi Stack. Independent demonstration concept, not an official NodeShift product. All data, AI outputs and integrations in this prototype are simulated. No regulatory compliance or certification is claimed.</div>
+  </div>
+</div>
+<div id="toasts"></div>
+<div id="overlay"></div>
+<script>
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const now=()=>new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+function toast(m,t=''){const d=document.createElement('div');d.className='toast '+t;d.textContent=m;$('#toasts').append(d);setTimeout(()=>d.remove(),3500)}
+function modal(html){$('#overlay').innerHTML=`<div class="modalbg" id="mbg"><div class="modal">${html}</div></div>`;$('#mbg').onclick=e=>{if(e.target.id==='mbg')closeM()}}
+function closeM(){$('#overlay').innerHTML=''}
+function drawer(html){$('#overlay').innerHTML=`<div class="drawer">${html}</div>`}
+function seeded(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+
+/* ---------- state ---------- */
+const S={
+  role:'admin',route:'landing',notifs:[{t:'Welcome to the concept prototype (simulated data)',r:false}],showN:false,
+  audit:[
+    ['09:12','a.khan (fictional)','Workflow executed','Student Admissions','Claude (sim)','AI processing','Success'],
+    ['09:10','a.khan (fictional)','Personal data anonymized','Student Admissions','n/a','Anonymization','Success'],
+    ['08:55','s.omar (fictional)','Approval completed','Financial Doc Intelligence','Gemini (sim)','Human review','Success'],
+    ['08:31','guest.user','Permission check failed','Knowledge Assistant','n/a','Access control','Denied'],
+    ['08:02','admin','Policy changed: retention 90d','Workspace','n/a','Configuration','Success']],
+  approvals:[
+    {id:1,wf:'Student Admissions',cust:'Al Noor Heights Academy (fictional)',type:'Welcome letter',model:'Claude (sim)',time:'09:12',rev:'S. Omar',st:'Pending',cm:[]},
+    {id:2,wf:'Financial Doc Intelligence',cust:'Meridian Capital (fictional)',type:'Quarterly summary',model:'Gemini (sim)',time:'08:40',rev:'R. Haddad',st:'Pending',cm:[]},
+    {id:3,wf:'HR Document Processing',cust:'Orbit Logistics (fictional)',type:'Policy summary',model:'ChatGPT (sim)',time:'Yesterday',rev:'S. Omar',st:'Approved',cm:[]},
+    {id:4,wf:'Customer Support Automation',cust:'Orbit Logistics (fictional)',type:'Reply draft',model:'Claude (sim)',time:'Yesterday',rev:'R. Haddad',st:'Rejected',cm:[]}],
+  wsList:['Al Noor Heights Academy (fictional)','Meridian Capital (fictional)','Orbit Logistics (fictional)'],
+  model:'claude',
+  priv:{name:1,id:1,phone:1,addr:1,dob:1,masked:false,restored:false,hist:[]},
+  integ:{},chk:{},
+  nodes:null,edges:null,sel:null,
+  wiz:{step:0,d:{org:'',ind:'Education',size:'51-200',country:'United Arab Emirates',obj:'',uc:'Education',src:'Sample data',anon:1,types:['Emirates ID','Phone','Address'],model:'claude',route:1,fb:'gpt'}},
+  filters:{ind:'All',model:'All',cust:'All',days:30},
+  kbHist:[],kbSaved:[]
+};
+function log(a,w,m,stage,res='Success'){S.audit.unshift([now(),ROLES[S.role].user,a,w,m,stage,res])}
+function notify(t){S.notifs.unshift({t,r:false});}
+
+const ROLES={
+  admin:{n:'Workspace Administrator',user:'admin',a:['*']},
+  arch:{n:'AI Solution Architect',user:'architect',a:['landing','dashboard','library','wizard','builder','privacy','models','integrations','education','finance','knowledge','approvals','deploy','analytics']},
+  build:{n:'Workflow Builder',user:'builder',a:['landing','dashboard','library','builder','models','integrations','privacy','education','finance']},
+  biz:{n:'Business User',user:'b.user',a:['landing','dashboard','library','education','finance','knowledge','approvals']},
+  rev:{n:'Reviewer / Approver',user:'s.omar',a:['landing','dashboard','approvals','education','finance','governance']},
+  sec:{n:'Security Administrator',user:'sec.admin',a:['landing','dashboard','privacy','governance','approvals','integrations','analytics']}
+};
+const can=(p)=>ROLES[S.role].a.includes('*')||ROLES[S.role].a.includes(p);
+
+/* ---------- data ---------- */
+const MODELS=[
+ {id:'claude',n:'Claude',p:'Anthropic',task:'Long documents, drafting',t:'1.8s',c:'$$'},
+ {id:'gpt',n:'ChatGPT',p:'OpenAI',task:'General drafting, extraction',t:'1.5s',c:'$$'},
+ {id:'gemini',n:'Gemini',p:'Google',task:'Multimodal documents',t:'1.6s',c:'$'},
+ {id:'priv',n:'Private model (placeholder)',p:'Self-hosted',task:'Highly restricted data',t:'2.4s',c:'$$$'}];
+const SOL=[
+ ['Student Admissions Automation','Education','Process applications privately and draft letters.',['Upload','Extract','Anonymize','AI draft','Human review'],['School Mgmt System','Email','Doc Storage'],'Emirates ID, phone, address masked','Medium','education'],
+ ['Document Verification Assistant','Education','Check uploaded documents against requirements.',['Upload','Extract','Verify','Flag'],['Doc Storage'],'ID numbers masked','Low'],
+ ['Welcome Letter Generator','Education','Generate personalised welcome letters from masked data.',['Trigger','Anonymize','AI draft','Approve'],['Email'],'Names tokenised','Low'],
+ ['Missing Document Detection','Education','Identify missing application documents.',['Upload','Extract','Compare checklist','Notify'],['SIS','Email'],'Minimal PII','Low'],
+ ['Financial Document Intelligence','Financial Services','Extract and summarise business documents with review.',['Upload','Extract','Anonymize','Summarise','Reviewer'],['Document Mgmt','CRM'],'Account and party data masked','High','finance'],
+ ['Research Summarization','Financial Services','Summarise internal research files.',['Upload','Chunk','Summarise','Review'],['Research Platform'],'Client names masked','Medium'],
+ ['Internal Compliance Document Assistant','Financial Services','Help staff locate internal policy sections.',['Index','Query','Cite sources'],['Doc Mgmt'],'Role-based access','High'],
+ ['Business Reporting Automation','Financial Services','Prepare structured business reports for review.',['Collect','Extract','Draft','Approve'],['Reporting System'],'Figures kept, parties masked','Medium'],
+ ['Internal Knowledge Assistant','Enterprise Operations','Answer questions from authorised internal documents.',['Connect docs','Index','Answer','Cite'],['Microsoft 365','Google Workspace'],'Permission-aware retrieval','Medium','knowledge'],
+ ['HR Document Processing','Enterprise Operations','Process HR forms with masked personal data.',['Upload','Detect PII','Anonymize','Summarise','Approve'],['HR System'],'Employee data masked','Medium'],
+ ['Customer Support Automation','Enterprise Operations','Draft replies for agent review.',['Ticket in','Anonymize','AI draft','Agent approves'],['Slack','Salesforce'],'Customer data masked','Medium'],
+ ['Business Reporting Assistant','Enterprise Operations','Generate weekly operational summaries.',['Collect','Summarise','Route'],['ERP','Slack'],'Aggregates only','Low']];
+const INTEG=[
+ ['SIS / School Management','Education','Student records sync'],['Document Storage','Education','Cloud file storage'],['Email Service','Education','Outbound letters'],['Student Information System','Education','Enrolment data'],
+ ['CRM','Financial Services','Client relationship data'],['Financial Reporting System','Financial Services','Report data feeds'],['Document Management','Financial Services','Controlled document store'],['Internal Research Platform','Financial Services','Research archive'],
+ ['Microsoft 365','Enterprise Operations','Mail, files, Teams'],['Google Workspace','Enterprise Operations','Drive, Docs, Gmail'],['Slack','Enterprise Operations','Team messaging'],['Salesforce','Enterprise Operations','CRM objects'],['HR System','Enterprise Operations','Employee records'],['ERP Platform','Enterprise Operations','Operational data']];
+const DOCS=[ // knowledge sources and the role access
+ ['HR Policy 2026 (fictional)','Company Policies',['admin','arch','build','biz','rev','sec']],
+ ['Customer Onboarding Procedure','Knowledge Articles',['admin','arch','build','biz','rev','sec']],
+ ['Project Atlas Status Notes','Project Files',['admin','arch','build','biz']],
+ ['Security Incident Runbook','Internal Documents',['admin','sec']],
+ ['Board Finance Pack (restricted)','Approved Data Sources',['admin']]];
+const NODES=['Trigger','Document Upload','Data Extraction','Sensitive Data Detection','Anonymization','AI Model','Conditional Logic','API Integration','Human Approval','Document Generation','Notification','Database Update'];
+const PII=[['name','Student Name','Layla Hassan Al Mansoori','[STUDENT_1]'],['id','Emirates ID','784-2012-0000000-0','[EMIRATES_ID_1]'],['phone','Phone Number','+971 50 000 0000','[PHONE_1]'],['addr','Home Address','Villa 00, Street 00, Fictional Community, Dubai','[ADDRESS_1]'],['dob','Date of Birth','14 March 2012','[DOB_1]']];
+
+/* ---------- charts ---------- */
+function line(d,labels,c='#22d3ee',h=150){const w=420,m=24,mx=Math.max(...d)*1.15,x=i=>m+i*(w-2*m)/(d.length-1),y=v=>h-18-(v/mx)*(h-34);
+ return `<svg class="ch" viewBox="0 0 ${w} ${h}" style="--c:${c};width:100%"><path class="ln" d="${d.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join('')}"/>${d.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${c}"><title>${labels[i]}: ${v} (sample data)</title></circle>`).join('')}${labels.map((l,i)=>i%Math.ceil(d.length/6)==0?`<text x="${x(i)}" y="${h-3}" text-anchor="middle">${l}</text>`:'').join('')}</svg>`}
+function bars(d,labels,c='#3b82f6',h=150){const w=420,mx=Math.max(...d)*1.15,bw=(w-30)/d.length-8;
+ return `<svg class="ch" viewBox="0 0 ${w} ${h}" style="width:100%">${d.map((v,i)=>{const bh=v/mx*(h-34);return `<rect class="b" style="animation-delay:${i*50}ms" x="${20+i*(bw+8)}" y="${h-18-bh}" width="${bw}" height="${bh}" rx="4" fill="${c}"><title>${labels[i]}: ${v} (sample data)</title></rect><text x="${20+i*(bw+8)+bw/2}" y="${h-4}" text-anchor="middle">${labels[i]}</text>`}).join('')}</svg>`}
+function donut(items){const cols=['#3b82f6','#22d3ee','#a78bfa','#34d399'],tot=items.reduce((a,b)=>a+b[1],0);let a0=0;const R=52,C=2*Math.PI*R;
+ return `<div class="row"><svg viewBox="0 0 140 140" width="140">${items.map((it,i)=>{const f=it[1]/tot,off=a0;a0+=f;return `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${cols[i%4]}" stroke-width="18" stroke-dasharray="${f*C} ${C}" stroke-dashoffset="${-off*C}" transform="rotate(-90 70 70)"><title>${it[0]}: ${Math.round(f*100)}% (sample data)</title></circle>`}).join('')}</svg><div class="leg" style="flex-direction:column;gap:6px">${items.map((it,i)=>`<span style="--c:${cols[i%4]}">${it[0]} ${Math.round(it[1]/tot*100)}%</span>`).join('')}</div></div>`}
+function kpi(l,v,d=''){return `<div class="card kpi"><div class="mut sm">${l}</div><div class="v" data-count="${v}">${v}</div><div class="d">${d}</div></div>`}
+function animateCounts(){$$('[data-count]').forEach(el=>{const raw=el.dataset.count,n=parseFloat(raw.replace(/[^\d.]/g,''));if(isNaN(n))return;const pre=raw.match(/^\D*/)[0],suf=raw.match(/\D*$/)[0],dec=raw.includes('.')?1:0;let t=0;const id=setInterval(()=>{t+=.06;const k=Math.min(1,t);el.textContent=pre+(n*(1-Math.pow(1-k,3))).toFixed(dec)+suf;if(k>=1)clearInterval(id)},25)})}
+function sample(){return `<div class="banner">Sample data: all figures, charts and results shown here are fictional demonstration data.</div>`}
+
+/* ---------- shell ---------- */
+const NAV=[['Overview',[['landing','Landing page','◈'],['dashboard','Workspace','▦']]],['Build',[['library','Solution library','▤'],['wizard','Solution wizard','✦'],['builder','Workflow builder','⛓'],['privacy','Privacy studio','◉'],['models','Model orchestration','⚙'],['integrations','Integration hub','⇄']]],['Demos',[['education','Education admissions','✎'],['finance','Financial documents','▥'],['knowledge','Knowledge assistant','?']]],['Operate',[['approvals','Approval center','✔'],['governance','Governance & audit','⛨'],['deploy','Deployment','⇪'],['analytics','Analytics','◔']]]];
+function shell(){
+ $('#side').innerHTML=`<div class="logo"><i>N</i><div>AI Solution Studio<div class="sm mut" style="font-weight:400">Concept by Profi Stack</div></div></div>`+NAV.map(g=>`<div class="navg">${g[0]}</div>`+g[1].map(n=>`<button class="nav ${S.route===n[0]?'on':''} ${can(n[0])?'':'lock'}" data-go="${n[0]}"><span>${n[2]}</span>${n[1]}${can(n[0])?'':' <span class="sm">🔒</span>'}</button>`).join('')).join('')+`<div class="navg">Legend</div><div class="sm mut" style="padding:0 10px;line-height:1.9"><span class="tag b">Existing</span> NodeShift capability<br><span class="tag c">Proposed</span> custom workflow<br><span class="tag w">Simulated</span> connection/AI<br><span class="tag ok">Live</span> none in this demo</div>`;
+ const un=S.notifs.filter(n=>!n.r).length;
+ $('#top').innerHTML=`<input id="gs" placeholder="Search screens... (Ctrl K)" aria-label="search"><span class="tag w">Simulated prototype</span><span class="sp"></span><label style="margin:0">Role</label><select id="role">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${k===S.role?'selected':''}>${v.n}</option>`).join('')}</select><button class="btn s" data-act="notif">🔔 ${un?`<span class="tag r">${un}</span>`:''}</button>`;
+ $('#role').onchange=e=>{S.role=e.target.value;toast('Role: '+ROLES[S.role].n);go(S.route)};
+ $('#gs').onkeydown=e=>{if(e.key==='Enter'){const q=e.target.value.toLowerCase();const hit=NAV.flatMap(g=>g[1]).find(n=>n[1].toLowerCase().includes(q));if(hit)go(hit[0]);else toast('No match','e')}};
+}
+function go(r){S.route=r;shell();const v=$('#view');window.scrollTo(0,0);closeM();
+ if(!can(r)){v.innerHTML=`<div class="page"><div class="card" style="text-align:center;padding:60px"><h2>Access restricted</h2><p class="mut" style="margin:10px 0 18px">The role "${ROLES[S.role].n}" does not have permission to open this area in the demo.</p><button class="btn p" data-go="dashboard">Back to workspace</button></div></div>`;log('Permission check failed',r,'n/a','Access control','Denied');return}
+ v.innerHTML=`<div class="page"><div class="card"><div class="skel" style="width:40%;height:24px"></div><div class="skel"></div><div class="skel" style="width:80%"></div></div></div>`;
+ setTimeout(()=>{v.innerHTML=`<div class="page">${P[r]()}</div>`;(A[r]||(()=>{}))();animateCounts();reveal()},220)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-act]');if(!t)return;if(t.dataset.go){go(t.dataset.go);return}const f=ACT[t.dataset.act];if(f)f(t,e)});
+
+/* ---------- pages ---------- */
+const P={},A={},ACT={};
+ACT.notif=()=>{S.notifs.forEach(n=>n.r=true);drawer(`<div class="row"><h3>Notifications</h3><span class="sp"></span><button class="btn s" onclick="closeM();shell()">Close</button></div><div style="margin-top:14px;display:grid;gap:8px">${S.notifs.map(n=>`<div class="card sm">${esc(n.t)}</div>`).join('')}</div>`)};
+
+P.landing=()=>`
+<div class="hero"><div><span class="pill">Product Concept by Profi Stack</span>
+<h1 style="font-size:46px">Turn Enterprise Data Into <span class="grad">Intelligent Workflows.</span></h1>
+<p class="mut" style="margin:16px 0 24px;font-size:16px;max-width:520px">Design, automate and deploy secure AI-powered business solutions using your preferred AI models and enterprise systems.</p>
+<div class="row"><button class="btn p" data-go="library">Explore AI Solutions</button><button class="btn" data-go="builder">Build a Workflow</button><button class="btn" data-act="tour">▶ Guided demo journey</button></div>
+<p class="sm mut" style="margin-top:18px">From Private AI Infrastructure to Practical Enterprise Intelligence.</p></div>
+<div class="card" style="padding:10px">${heroSvg()}</div></div>
+<div class="g g3">${[['Education AI Automation','Education','Private admissions processing with masking and staff approval.','education'],['Financial Services AI','Financial Services','Secure document intelligence with reviewer routing and audit trail.','finance'],['Enterprise AI Operations','Enterprise Operations','Permission-aware knowledge assistant and workflow automation.','knowledge']].map(c=>`<div class="card hv" data-go="${c[3]}" style="cursor:pointer"><span class="tag c">${c[1]}</span><h2 style="margin:12px 0 6px">${c[0]}</h2><p class="mut">${c[2]}</p><p class="sm" style="margin-top:12px;color:var(--cyan)">Open demo →</p></div>`).join('')}</div>
+<div class="head" style="margin-top:44px"><h2>How the platform works</h2></div>
+<div class="g g4">${['Choose a solution','Connect and protect data','Select models and build','Review, approve, deploy'].map((t,i)=>`<div class="card hv"><div class="tag b">Step ${i+1}</div><h3 style="margin:10px 0 4px">${t}</h3><p class="sm mut">${['Start from an industry template.','Configure anonymization before AI processing.','Route tasks across multiple models.','Human approval, audit, monitoring.'][i]}</p></div>`).join('')}</div>
+<div class="head" style="margin-top:44px"><h2>What is existing vs. proposed</h2><p>This concept separates the host platform's capabilities from the proposed implementation layer.</p></div>
+<div class="g g2"><div class="card"><span class="tag b">Existing NodeShift capabilities (as described publicly)</span><ul class="mut" style="margin:12px 0 0 18px;line-height:2"><li>Private AI infrastructure and deployment options</li><li>Multi-model access</li><li>Sensitive data anonymization</li><li>Governance and connectors</li></ul></div><div class="card"><span class="tag c">Proposed by Profi Stack (this concept)</span><ul class="mut" style="margin:12px 0 0 18px;line-height:2"><li>Industry-specific workflow templates</li><li>Implementation wizard and workflow builder</li><li>Customer-specific demos and approval flows</li><li>Delivery and handover tooling</li></ul></div></div>
+<div class="card" style="margin-top:44px;text-align:center;padding:40px"><h2>NodeShift provides the AI infrastructure. Profi Stack helps turn it into practical, industry-specific enterprise applications.</h2><div class="row" style="justify-content:center;margin-top:18px"><button class="btn p" data-go="dashboard">Open the workspace</button></div></div>`;
+function heroSvg(){const n=[['Enterprise systems',40,40],['Anonymize',40,150],['AI models',40,260],['Workflow',250,95],['Human approval',250,215]];
+ return `<svg viewBox="0 0 440 320" style="width:100%"><defs><linearGradient id="gg" x1="0" x2="1"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+ ${[[0,3],[1,3],[2,3],[3,4]].map(([a,b])=>`<path class="flow" d="M${n[a][1]+150} ${n[a][2]+22} C ${n[a][1]+210} ${n[a][2]+22}, ${n[b][1]-60} ${n[b][2]+22}, ${n[b][1]} ${n[b][2]+22}" stroke="url(#gg)"/>`).join('')}
+ ${n.map(x=>`<g><rect x="${x[1]}" y="${x[2]}" width="150" height="44" rx="11" fill="#16223b" stroke="#233252"/><circle cx="${x[1]+16}" cy="${x[2]+22}" r="5" fill="#22d3ee"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle><text x="${x[1]+30}" y="${x[2]+27}" fill="#e8eefb" font-size="13">${x[0]}</text></g>`).join('')}</svg>`}
+ACT.tour=async()=>{go('dashboard');toast('Guided demo: follow the highlighted order. Next: Education admissions');await sleep(1200);go('education')};
+
+P.dashboard=()=>{const r=seeded(7);return `<div class="head"><h1>Enterprise AI Workspace</h1><p>Manage your AI solutions, connected systems and automated workflows.</p></div>${sample()}
+<div class="g g6">${kpi('Active AI Solutions','3')}${kpi('Running Workflows','12','+2 today')}${kpi('Documents Processed','1,284','+8%')}${kpi('Pending Approvals',String(S.approvals.filter(a=>a.st==='Pending').length))}${kpi('Connected Apps','0','all simulated')}${kpi('Success Rate','96.4%','+0.7%')}</div>
+<div class="row" style="margin:18px 0">${[['Create AI Solution','wizard'],['Build Workflow','builder'],['Upload Document','privacy'],['Connect Application','integrations'],['Review Approvals','approvals']].map(a=>`<button class="btn" data-go="${a[1]}">${a[0]}</button>`).join('')}</div>
+<div class="g g3">${[['Education Admissions Assistant','education','Active (sim)'],['Financial Document Intelligence','finance','Active (sim)'],['Enterprise Knowledge Assistant','knowledge','Draft']].map(s=>`<div class="card hv" data-go="${s[1]}" style="cursor:pointer"><div class="row"><h3>${s[0]}</h3><span class="sp"></span><span class="tag ${s[2]==='Draft'?'w':'ok'}">${s[2]}</span></div><div class="bar" style="margin-top:14px"><i style="width:${s[2]==='Draft'?40:100}%"></i></div></div>`).join('')}</div>
+<div class="g g2" style="margin-top:16px"><div class="card"><h3>Workflow executions (14 days)</h3>${line(Array.from({length:14},()=>Math.round(40+r()*60)),Array.from({length:14},(_,i)=>'D'+(i+1)))}</div><div class="card"><h3>Model usage</h3><div style="margin-top:14px">${donut([['Claude',42],['ChatGPT',28],['Gemini',24],['Private',6]])}</div></div>
+<div class="card"><h3>Document processing</h3>${bars([120,180,150,210,260,190,230],['Mon','Tue','Wed','Thu','Fri','Sat','Sun'])}</div><div class="card"><h3>Approval activity</h3>${bars([14,22,18,26,20],['W1','W2','W3','W4','W5'],'#34d399')}</div></div>
+<div class="g g2" style="margin-top:16px"><div class="card"><h3>Workflow activity</h3><table><tr><th>Workflow</th><th>Status</th><th>Docs</th><th>Last run</th><th>Owner</th></tr>${[['Student Admissions','Running',42,'2m ago','S. Omar'],['Financial Doc Intel','Success',18,'1h ago','R. Haddad'],['Knowledge Index','Success',230,'3h ago','A. Khan'],['HR Docs','Failed',5,'Yesterday','L. Ibrahim']].map(w=>`<tr class="hv"><td>${w[0]}</td><td><span class="tag ${w[1]==='Failed'?'r':w[1]==='Running'?'c':'ok'}">${w[1]}</span></td><td>${w[2]}</td><td>${w[3]}</td><td>${w[4]}</td></tr>`).join('')}</table></div>
+<div class="card"><h3>Recent activity</h3><div style="display:grid;gap:8px;margin-top:10px">${S.audit.slice(0,5).map(a=>`<div class="sm"><span class="tag">${a[0]}</span> ${esc(a[2])} <span class="mut">(${esc(a[3])})</span></div>`).join('')}</div></div></div>`};
+
+P.library=()=>`<div class="head"><h1>Explore AI Solutions</h1><p>Start with a ready-made workflow and adapt it to your business.</p></div><div class="banner">Fictional templates proposed as a concept. They are not currently available NodeShift products.</div>
+<div class="row" style="margin-bottom:14px"><input id="lq" placeholder="Search solutions..." style="max-width:280px"><div class="tabs" id="ltabs" style="margin:0">${['All','Education','Financial Services','Enterprise Operations'].map((t,i)=>`<button class="${i?'':'on'}" data-t="${t}">${t}</button>`).join('')}</div></div><div class="g g3" id="lgrid"></div>`;
+A.library=()=>{let cat='All';const draw=()=>{const q=$('#lq').value.toLowerCase();$('#lgrid').innerHTML=SOL.map((s,i)=>({s,i})).filter(({s})=>(cat==='All'||s[1]===cat)&&s[0].toLowerCase().includes(q)).map(({s,i})=>`<div class="card hv"><div class="row"><span class="tag c">${s[1]}</span><span class="sp"></span><span class="tag ${s[6]==='Low'?'ok':s[6]==='Medium'?'w':'r'}">${s[6]} complexity</span></div><h3 style="margin:10px 0 4px">${s[0]}</h3><p class="sm mut">${s[2]}</p><p class="sm" style="margin-top:8px">Steps: ${s[3].length} · Integrations: ${s[4].length}</p><div class="row" style="margin-top:12px"><button class="btn s p" data-act="prev" data-i="${i}">Preview</button><button class="btn s" data-act="cust" data-i="${i}">Customize</button><button class="btn s" data-act="mkws" data-i="${i}">Create Workspace</button></div></div>`).join('')||'<p class="mut">No matches.</p>'};
+ $('#lq').oninput=draw;$('#ltabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.t;$$('#ltabs button').forEach(x=>x.classList.toggle('on',x===b));draw()};draw()};
+ACT.prev=t=>{const s=SOL[t.dataset.i];modal(`<div class="row"><h2>${s[0]}</h2><span class="sp"></span><button class="btn s" onclick="closeM()">✕</button></div><span class="tag c">${s[1]}</span> <span class="tag w">Fictional template</span><p class="mut" style="margin:12px 0">${s[2]}</p><h3>Workflow steps</h3><div class="row" style="margin:10px 0">${s[3].map((x,i)=>`<span class="tag b">${i+1}. ${x}</span>`).join('')}</div><h3>Required integrations (simulated)</h3><div class="row" style="margin:10px 0">${s[4].map(x=>`<span class="tag">${x}</span>`).join('')}</div><h3>Privacy configuration</h3><p class="mut" style="margin:6px 0 16px">${s[5]}</p><div class="row">${s[7]?`<button class="btn p" data-go="${s[7]}">Open demo</button>`:''}<button class="btn" data-act="mkws" data-i="${t.dataset.i}">Create Workspace</button></div>`)};
+ACT.cust=()=>go('wizard');
+ACT.mkws=t=>{const s=SOL[t.dataset.i];S.wsList.push('New workspace: '+s[0]);log('Workspace created',s[0],'n/a','Configuration');notify('Workspace created for '+s[0]);toast('Workspace created (simulated)','s');shell();closeM()};
+
+/* wizard */
+const WSTEPS=['Business','Use case','Data','Privacy','Model','Review'];
+P.wizard=()=>`<div class="head"><h1>Configure Your Enterprise AI Solution.</h1></div><div class="card" id="wz"></div>`;
+A.wizard=()=>wizDraw();
+function wizDraw(){const w=S.wiz,d=w.d,el=$('#wz');if(!el)return;
+ const prog=`<div class="row" style="margin-bottom:6px">${WSTEPS.map((s,i)=>`<span class="tag ${i===w.step?'b':i<w.step?'ok':''}">${i+1}. ${s}</span>`).join('')}</div><div class="bar" style="margin-bottom:18px"><i style="width:${(w.step+1)/6*100}%"></i></div>`;
+ const f=(k,l,type='text')=>`<label>${l}</label><input data-k="${k}" value="${esc(d[k])}">`;
+ const sel=(k,l,o)=>`<label>${l}</label><select data-k="${k}">${o.map(x=>`<option ${x===d[k]||x[0]===d[k]?'selected':''} value="${Array.isArray(x)?x[0]:x}">${Array.isArray(x)?x[1]:x}</option>`).join('')}</select>`;
+ const body=[
+  f('org','Organization name')+sel('ind','Industry',['Education','Financial Services','Enterprise Operations','Other'])+sel('size','Business size',['1-50','51-200','201-1000','1000+'])+f('country','Country')+`<label>Business objective</label><textarea data-k="obj" rows="3">${esc(d.obj)}</textarea>`,
+  `<div class="g g2">${['Education','Financial Services','Enterprise Operations','Custom Workflow'].map(u=>`<div class="card hv ${d.uc===u?'hl':''}" data-act="wset" data-k="uc" data-v="${u}" style="cursor:pointer"><h3>${u}</h3></div>`).join('')}</div>`,
+  `<div class="g g2">${['Upload Documents','Connect Cloud Storage (simulated)','Configure API (simulated)','Sample data'].map(u=>`<div class="card hv ${d.src===u?'hl':''}" data-act="wset" data-k="src" data-v="${u}" style="cursor:pointer"><h3>${u}</h3></div>`).join('')}</div>`,
+  `<div class="row"><b>Enable anonymization</b><button class="sw ${d.anon?'on':''}" data-act="wanon"></button></div><label>Sensitive data types</label><div class="row">${['Emirates ID','Phone','Address','Name','Date of birth','Email'].map(x=>`<button class="tag ${d.types.includes(x)?'b':''}" data-act="wtype" data-v="${x}">${x}</button>`).join('')}</div><label>Sample transformation</label><div class="doc" style="min-height:0;line-height:1.7">Layla Al Mansoori, ${d.types.includes('Phone')?'<span class="tok">[PHONE_1]</span>':'+971 50 000 0000'} → masked before the model sees it.</div>`,
+  sel('model','Preferred AI model',MODELS.map(m=>[m.id,m.n+' (simulated)']))+`<div class="row" style="margin-top:14px"><b>Multi-model routing</b><button class="sw ${d.route?'on':''}" data-act="wroute"></button></div>`+sel('fb','Fallback model',MODELS.map(m=>[m.id,m.n]))+`<p class="sm mut" style="margin-top:10px">Usage rules: drafting tasks use the preferred model; if it fails, the fallback runs. (Simulated)</p>`,
+  `<h3>Configuration summary</h3><table>${[['Organization',d.org],['Industry',d.ind],['Size / country',d.size+' / '+d.country],['Use case',d.uc],['Data source',d.src],['Anonymization',d.anon?d.types.join(', '):'Off'],['Model',d.model+(d.route?' + routing, fallback '+d.fb:'')]].map(r=>`<tr><td class="mut">${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`][w.step];
+ el.innerHTML=prog+`<div style="animation:fade .3s">${body}</div><div class="row" style="margin-top:20px"><button class="btn" data-act="wprev" ${w.step?'':'disabled'}>Back</button><span class="sp"></span>${w.step<5?'<button class="btn p" data-act="wnext">Continue</button>':'<button class="btn p" data-act="wdone">Create solution</button>'}</div>`;
+ $$('[data-k]',el).forEach(i=>{if(i.tagName==='DIV')return;i.oninput=i.onchange=()=>{d[i.dataset.k]=i.value}})}
+ACT.wset=t=>{S.wiz.d[t.dataset.k]=t.dataset.v;wizDraw()};
+ACT.wanon=()=>{S.wiz.d.anon=S.wiz.d.anon?0:1;wizDraw()};ACT.wroute=()=>{S.wiz.d.route=S.wiz.d.route?0:1;wizDraw()};
+ACT.wtype=t=>{const a=S.wiz.d.types,v=t.dataset.v;a.includes(v)?a.splice(a.indexOf(v),1):a.push(v);wizDraw()};
+ACT.wprev=()=>{S.wiz.step--;wizDraw()};
+ACT.wnext=()=>{const w=S.wiz;if(w.step===0&&!w.d.org.trim()){toast('Please enter an organization name','e');return}if(w.step===3&&w.d.anon&&!w.d.types.length){toast('Select at least one data type','e');return}w.step++;wizDraw()};
+ACT.wdone=async()=>{const el=$('#wz');el.innerHTML='<div style="text-align:center;padding:50px"><div class="skel" style="width:60%;margin:auto"></div><p class="mut" style="margin-top:14px">Creating workspace (simulated)...</p></div>';await sleep(1400);const o=S.wiz.d.org;S.wsList.push(o);log('Solution created',o,S.wiz.d.model+' (sim)','Configuration');notify('Solution configured for '+o);shell();el.innerHTML=`<div style="text-align:center;padding:40px;animation:pop .4s"><div style="font-size:48px;color:var(--ok)">✔</div><h2 style="margin:10px 0">${esc(o)} workspace is ready</h2><p class="mut">Configuration saved locally in this demo.</p><div class="row" style="justify-content:center;margin-top:18px"><button class="btn p" data-go="builder">Build workflow</button><button class="btn" data-go="deploy">Open deployment</button></div></div>`;S.wiz.step=0};
+
+/* builder */
+function initWF(){if(S.nodes)return;S.nodes=[['Trigger','New Application Received'],['Data Extraction','Extract Document Information'],['Sensitive Data Detection','Detect Personal Information'],['Anonymization','Anonymize Sensitive Data'],['AI Model','Send to AI Model'],['Document Generation','Draft Welcome Letter'],['Human Approval','Human Review'],['Notification','Final Output']].map((n,i)=>({id:i,type:n[0],name:n[1],x:20+(i%4)*190,y:50+Math.floor(i/4)*190,on:true,cfg:{input:'Application PDF',rule:'Mask Emirates ID, phone, address'}}));S.edges=S.nodes.slice(1).map((n,i)=>[i,i+1])}
+P.builder=()=>{initWF();return `<div class="head"><h1>Design Your AI Workflow.</h1><p>Drag nodes, click to configure. Execution is simulated locally.</p></div>
+<div class="row" style="margin-bottom:12px"><button class="btn p" data-act="wfrun">▶ Run simulation</button><button class="btn" data-act="wfsave">Save</button><button class="btn" data-act="wftest">Test</button><button class="btn" data-act="wfdup">Duplicate</button><button class="btn" data-act="wfpub">Publish</button><button class="btn" data-act="wfhist">Execution history</button><span class="sp"></span><select id="addn" style="width:auto"><option value="">+ Add node...</option>${NODES.map(n=>`<option>${n}</option>`).join('')}</select></div>
+<div class="canvas" id="cv"><svg id="wires"></svg></div><div class="card" style="margin-top:14px"><h3>Simulation log</h3><div id="wlog" class="sm mut" style="margin-top:8px;min-height:40px">Not run yet.</div></div>`};
+A.builder=()=>{drawNodes();$('#addn').onchange=e=>{if(!e.target.value)return;const id=Math.max(...S.nodes.map(n=>n.id))+1;S.nodes.push({id,type:e.target.value,name:e.target.value,x:30+(id%5)*30,y:360,on:true,cfg:{input:'Previous output',rule:'Default'}});const last=S.nodes[S.nodes.length-2];S.edges.push([last.id,id]);e.target.value='';drawNodes();toast('Node added')}};
+function drawNodes(){const cv=$('#cv');if(!cv)return;$$('.node',cv).forEach(n=>n.remove());
+ S.nodes.forEach(n=>{const d=document.createElement('div');d.className='node'+(S.sel===n.id?' sel':'')+(n.on?'':' off');d.id='n'+n.id;d.style.left=n.x+'px';d.style.top=n.y+'px';d.innerHTML=`<b style="font-size:12.5px">${esc(n.name)}</b><small>${n.type}</small>`;
+  let sx,sy,ox,oy,mv=false;d.onpointerdown=e=>{d.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=n.x;oy=n.y;mv=false;d.style.cursor='grabbing'};
+  d.onpointermove=e=>{if(!d.hasPointerCapture(e.pointerId))return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)mv=true;n.x=Math.max(0,Math.min(cv.clientWidth-150,ox+dx));n.y=Math.max(0,Math.min(cv.clientHeight-60,oy+dy));d.style.left=n.x+'px';d.style.top=n.y+'px';wires()};
+  d.onpointerup=()=>{d.style.cursor='grab';if(!mv){S.sel=n.id;drawNodes();nodePanel(n)}};cv.append(d)});wires()}
+function wires(){const w=$('#wires');if(!w)return;w.innerHTML=S.edges.map(([a,b])=>{const A=S.nodes.find(n=>n.id===a),B=S.nodes.find(n=>n.id===b);if(!A||!B)return'';const x1=A.x+150,y1=A.y+26,x2=B.x,y2=B.y+26,mx=(x1+x2)/2;return `<path class="flow" d="M${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}"/>`}).join('')}
+function nodePanel(n){drawer(`<div class="row"><h3>Configure node</h3><span class="sp"></span><button class="btn s" data-act="pclose">✕</button></div><span class="tag c">${n.type}</span><label>Node name</label><input id="pn" value="${esc(n.name)}"><label>Input</label><input id="pi" value="${esc(n.cfg.input)}"><label>Rule</label><textarea id="pr" rows="3">${esc(n.cfg.rule)}</textarea><div class="row" style="margin:14px 0"><b>Enabled</b><button class="sw ${n.on?'on':''}" data-act="ptog"></button></div><label>Sample data (fictional)</label><div class="doc" style="min-height:0;line-height:1.6;font-size:12px">${n.type.includes('Anonym')?'Layla ... → <span class="tok">[STUDENT_1]</span>':'{ "applicant": "[STUDENT_1]", "grade": 7, "status": "received" }'}</div><div class="row" style="margin-top:14px"><button class="btn p" data-act="psave">Apply</button><button class="btn bad" data-act="pdel">Delete node</button></div>`)}
+ACT.pclose=()=>{closeM();S.sel=null;drawNodes()};
+ACT.ptog=t=>{const n=S.nodes.find(x=>x.id===S.sel);n.on=!n.on;t.classList.toggle('on',n.on);drawNodes()};
+ACT.psave=()=>{const n=S.nodes.find(x=>x.id===S.sel);n.name=$('#pn').value||n.name;n.cfg.input=$('#pi').value;n.cfg.rule=$('#pr').value;drawNodes();toast('Node updated','s')};
+ACT.pdel=()=>{S.nodes=S.nodes.filter(x=>x.id!==S.sel);S.edges=S.edges.filter(e=>!e.includes(S.sel));ACT.pclose()};
+ACT.wfsave=()=>{log('Workflow saved','Student Admissions','n/a','Configuration');toast('Workflow saved locally','s')};
+ACT.wfdup=()=>{const m=Math.max(...S.nodes.map(n=>n.id))+1;toast('Duplicated as "Copy of workflow" (simulated, same canvas)')};
+ACT.wfpub=()=>{log('Workflow published (simulated)','Student Admissions','n/a','Deployment');notify('Workflow published (simulated)');shell();toast('Published to simulated environment','s')};
+ACT.wfhist=()=>modal(`<h2>Execution history</h2><table><tr><th>Time</th><th>Result</th></tr>${S.audit.filter(a=>a[2].includes('Workflow')).map(a=>`<tr><td>${a[0]}</td><td>${esc(a[2])} (${a[6]})</td></tr>`).join('')}</table><button class="btn" style="margin-top:14px" onclick="closeM()">Close</button>`);
+ACT.wftest=()=>{const bad=S.nodes.filter(n=>n.type==='AI Model'&&n.on).length===0;toast(bad?'Test failed: no active AI Model node':'Test passed with sample data (simulated)',bad?'e':'s')};
+ACT.wfrun=async t=>{const l=$('#wlog');l.innerHTML='';const order=S.nodes.filter(n=>n.on);for(const n of order){const el=$('#n'+n.id);el&&el.classList.add('run');l.innerHTML+=`<div>▸ ${esc(n.name)} running...</div>`;await sleep(650);el&&(el.classList.remove('run'),el.classList.add('fin'));}
+ l.innerHTML+='<div style="color:var(--ok)">✔ Simulation complete. Output sent to human review (simulated).</div>';log('Workflow executed (simulation)','Student Admissions','Claude (sim)','AI processing');toast('Simulation complete','s');setTimeout(()=>$$('.node').forEach(n=>n.classList.remove('fin')),2500)};
+
+/* privacy */
+function privDoc(masked){const p=S.priv;return `<div>Application form (fictional)<br>${PII.map(x=>{const on=p[x[0]];const m=masked&&on&&!p.restored;return `<b>${x[1]}:</b> ${m?`<span class="tok">${x[3]}</span>`:`<span class="pii">${esc(x[2])}</span>`}<br>`}).join('')}</div>`}
+P.privacy=()=>`<div class="head"><h1>Protect Sensitive Data Before AI Processing.</h1><p>Fictional student application, simulated detection and masking.</p></div><div class="banner">Demonstration only. This is not a production security architecture and makes no compliance claim.</div>
+<div class="g g2"><div class="card"><div class="row"><h3>Original sample document</h3><span class="tag r">Contains PII (fictional)</span></div><div class="doc" id="pl" style="margin-top:10px"></div></div>
+<div class="card"><div class="row"><h3>Anonymized data</h3><span class="tag" id="pst">Not processed</span></div><div class="doc" id="pr2" style="margin-top:10px"></div></div></div>
+<div class="g g3" style="margin-top:16px"><div class="card"><h3>Masking categories</h3><div style="margin-top:10px;display:grid;gap:8px">${PII.map(x=>`<div class="row"><span>${x[1]}</span><span class="sp"></span><button class="sw ${S.priv[x[0]]?'on':''}" data-act="pcat" data-c="${x[0]}"></button></div>`).join('')}</div><div class="row" style="margin-top:14px"><button class="btn p" data-act="pmask">Detect & anonymize</button><button class="btn" data-act="prest">Restore (authorized)</button></div></div>
+<div class="card"><h3>Access permissions</h3><table>${Object.entries(ROLES).map(([k,v])=>`<tr><td>${v.n}</td><td>${['admin','sec','rev'].includes(k)?'<span class="tag ok">Can restore</span>':'<span class="tag">Masked only</span>'}</td></tr>`).join('')}</table></div>
+<div class="card"><h3>Transformation history</h3><div id="phist" class="sm" style="display:grid;gap:6px;margin-top:10px"></div></div></div>`;
+A.privacy=()=>{const p=S.priv;$('#pl').innerHTML=privDoc(false);$('#pr2').innerHTML=p.masked?privDoc(true):'<span class="mut">Run anonymization to see masked output.</span>';$('#phist').innerHTML=p.hist.map(h=>`<div><span class="tag">${h[0]}</span> ${esc(h[1])}</div>`).join('')||'<span class="mut">No transformations yet.</span>';if(p.masked)$('#pst').outerHTML='<span class="tag ok" id="pst">Masked</span>'};
+ACT.pcat=t=>{S.priv[t.dataset.c]=S.priv[t.dataset.c]?0:1;S.priv.masked=false;S.priv.restored=false;go('privacy')};
+ACT.pmask=async()=>{const p=S.priv;$('#pl').classList.add('scan');$('#pst').outerHTML='<span class="tag c" id="pst">Scanning...</span>';await sleep(1500);$('#pl').classList.remove('scan');p.restored=false;const rows=PII.filter(x=>p[x[0]]);if(!rows.length){toast('No categories selected','e');return}
+ p.masked=true;$('#pr2').innerHTML='';for(const x of rows){$('#pr2').innerHTML+=`<div style="animation:fade .4s"><b>${x[1]}:</b> <span class="tok">${x[3]}</span></div>`;await sleep(350)}
+ p.hist.unshift([now(),`Masked ${rows.length} fields`]);log('Personal data anonymized','Privacy Studio','n/a','Anonymization');notify('Anonymization completed (simulated)');shell();$('#pst').outerHTML='<span class="tag ok" id="pst">Masked</span>';A.privacy();toast('Sensitive fields masked','s')};
+ACT.prest=()=>{if(!S.priv.masked){toast('Mask first','e');return}if(!['admin','sec','rev'].includes(S.role)){log('Restore denied','Privacy Studio','n/a','Access control','Denied');toast('Your role cannot restore original values','e');return}S.priv.restored=true;S.priv.hist.unshift([now(),'Authorized restoration (simulated)']);log('Data restored (simulated)','Privacy Studio','n/a','Restoration');$('#pr2').innerHTML=privDoc(true);toast('Restored via token map (simulated)','s');A.privacy()};
+
+/* models */
+P.models=()=>`<div class="head"><h1>Choose the Right Intelligence for Every Workflow.</h1></div><div class="banner">Response times and costs below are labeled synthetic values, not real benchmarks or live prices.</div>
+<div class="card"><table><tr><th>Model</th><th>Provider</th><th>Task type</th><th>Sample time</th><th>Est. cost</th><th>Status</th><th></th></tr>${MODELS.map(m=>`<tr class="hv"><td><b>${m.n}</b></td><td>${m.p}</td><td>${m.task}</td><td>${m.t} (synthetic)</td><td>${m.c} (synthetic)</td><td><span class="tag w">Simulated</span></td><td><button class="btn s ${S.model===m.id?'p':''}" data-act="mpick" data-id="${m.id}">${S.model===m.id?'Preferred':'Set preferred'}</button></td></tr>`).join('')}</table></div>
+<div class="g g2" style="margin-top:16px"><div class="card"><h3>Routing rules</h3><div style="display:grid;gap:12px;margin-top:12px">${['Use preferred model by default','Select model by workflow','Task-specific routing','Fallback on failure','Require human review'].map((r,i)=>`<div class="row"><span>${r}</span><span class="sp"></span><button class="sw ${i!==1?'on':''}" onclick="this.classList.toggle('on')"></button></div>`).join('')}</div></div>
+<div class="card"><h3>Compare model responses (simulated)</h3><label>Fictional business request</label><textarea id="cq" rows="2">Draft a two-sentence welcome note for a new Grade 7 student.</textarea><div class="row"><select id="ca">${MODELS.map(m=>`<option value="${m.id}">${m.n}</option>`).join('')}</select><select id="cb">${MODELS.map((m,i)=>`<option value="${m.id}" ${i===2?'selected':''}>${m.n}</option>`).join('')}</select><button class="btn p" data-act="mcmp">Compare</button></div></div></div><div class="g g2" id="cmp" style="margin-top:16px"></div>`;
+ACT.mpick=t=>{S.model=t.dataset.id;toast('Preferred model: '+MODELS.find(m=>m.id===S.model).n);go('models')};
+const RESP={claude:'Welcome to the school community! We are delighted [STUDENT_1] is joining Grade 7 and look forward to supporting a confident, curious start.',gpt:'We are pleased to welcome [STUDENT_1] to Grade 7. Our team is here to help every step of the first term.',gemini:'A warm welcome to [STUDENT_1]! Grade 7 is an exciting year, and we are glad to have your family with us.',priv:'Welcome, [STUDENT_1]. We are happy to confirm your place in Grade 7.'};
+ACT.mcmp=async()=>{const ids=[$('#ca').value,$('#cb').value];$('#cmp').innerHTML=ids.map(()=>`<div class="card"><div class="skel" style="width:40%"></div><div class="skel"></div><div class="skel" style="width:70%"></div></div>`).join('');await sleep(1300);$('#cmp').innerHTML=ids.map(id=>{const m=MODELS.find(x=>x.id===id);return `<div class="card" style="animation:pop .3s"><div class="row"><h3>${m.n}</h3><span class="tag w">Simulated response</span></div><p style="margin:12px 0">${RESP[id]}</p><div class="sm mut">Synthetic latency ${m.t}</div></div>`}).join('')};
+
+/* integrations */
+P.integrations=()=>`<div class="head"><h1>Connect Your Business Systems.</h1><p>All connections are simulated. Nothing here is a live integration.</p></div>
+<div class="row" style="margin-bottom:14px"><input id="iq" placeholder="Search integrations..." style="max-width:260px"><select id="ic" style="width:auto"><option>All</option><option>Education</option><option>Financial Services</option><option>Enterprise Operations</option></select><span class="sp"></span><button class="btn" data-act="icustom">+ Custom API</button><button class="btn" data-act="idocs">API docs</button><button class="btn" data-act="ihook">Webhooks</button></div><div class="g g3" id="ig"></div><div class="card" id="iflow" style="margin-top:16px;display:none"></div>`;
+A.integrations=()=>{const draw=()=>{const q=$('#iq').value.toLowerCase(),c=$('#ic').value;$('#ig').innerHTML=INTEG.map((x,i)=>({x,i})).filter(({x})=>(c==='All'||x[1]===c)&&x[0].toLowerCase().includes(q)).map(({x,i})=>{const st=S.integ[i]||'Not connected';return `<div class="card hv"><div class="row"><div style="width:36px;height:36px;border-radius:9px;background:#1d3a73;display:grid;place-items:center;font-weight:700">${x[0][0]}</div><div><b>${x[0]}</b><div class="sm mut">${x[1]}</div></div></div><p class="sm mut" style="margin:10px 0">${x[2]}</p><div class="row"><span class="tag ${st==='Simulated connection'?'w':''}">${st}</span><span class="sp"></span><button class="btn s" data-act="itest" data-i="${i}">Test</button><button class="btn s p" data-act="iconn" data-i="${i}">${S.integ[i]?'Disconnect':'Configure'}</button></div></div>`}).join('')};$('#iq').oninput=draw;$('#ic').onchange=draw;draw()};
+ACT.iconn=async t=>{const i=t.dataset.i;if(S.integ[i]){delete S.integ[i];A.integrations();return}const f=$('#iflow');f.style.display='block';f.innerHTML=`<h3>Connecting ${INTEG[i][0]} (simulation)</h3><div class="row" style="margin-top:14px">${['Studio','Auth handshake','Data scope','Ready'].map((s,k)=>`<span class="step" id="fs${k}"><b>${k+1}</b>${s}</span>`).join('')}</div>`;for(let k=0;k<4;k++){$('#fs'+k).classList.add('act');await sleep(600);$('#fs'+k).classList.replace('act','done')}S.integ[i]='Simulated connection';log('Integration configured (simulated)',INTEG[i][0],'n/a','Configuration');toast('Marked as simulated connection','s');A.integrations()};
+ACT.itest=async t=>{toast('Testing (simulated)...');await sleep(900);toast('Mock endpoint returned 200 OK (simulated)','s')};
+ACT.icustom=()=>modal(`<h2>Add custom API</h2><label>Name</label><input><label>Base URL</label><input placeholder="https://example.invalid/api"><div class="row" style="margin-top:16px"><button class="btn p" onclick="closeM();toast('Saved as simulated custom API','s')">Save</button><button class="btn" onclick="closeM()">Cancel</button></div>`);
+ACT.idocs=()=>modal(`<h2>API documentation (placeholder)</h2><div class="doc" style="min-height:0;font-family:ui-monospace,monospace;font-size:12px">POST /v1/workflows/run<br>{ "workflow_id": "wf_demo", "input": "..." }<br><br><span class="mut">Illustrative mock only. Not a real NodeShift API reference.</span></div><button class="btn" style="margin-top:14px" onclick="closeM()">Close</button>`);
+ACT.ihook=()=>modal(`<h2>Configure webhooks (simulated)</h2><label>Event</label><select><option>workflow.completed</option><option>approval.requested</option></select><label>Target URL</label><input placeholder="https://example.invalid/hook"><div class="row" style="margin-top:16px"><button class="btn p" onclick="closeM();toast('Webhook saved (simulated)','s')">Save</button></div>`);
+
+/* pipeline runner */
+async function runSteps(id,n,ms=700,hook){for(let i=0;i<n;i++){const el=$(`#${id}${i}`);el.classList.add('act');if(hook)await hook(i);await sleep(ms);el.classList.replace('act','done')}}
+
+/* education */
+const ESTEPS=['Upload application','Extract information','Detect sensitive fields','Anonymize personal information','Send masked content to model','Draft welcome letter','Identify missing documents','Submit for staff approval'];
+P.education=()=>`<div class="head"><h1>Student Admissions Intelligence.</h1><p>Al Noor Heights Academy, Dubai (fictional school).</p></div>${sample()}
+<div class="g g6">${kpi('New applications','24')}${kpi('Documents received','61')}${kpi('Missing documents','9')}${kpi('Pending reviews',String(S.approvals.filter(a=>a.st==='Pending'&&a.wf==='Student Admissions').length))}${kpi('Letters generated','17')}${kpi('Model',S.model==='gemini'?'Gemini':'Claude')}</div>
+<div class="g g2" style="margin-top:16px"><div class="card"><div class="row"><h3>Application details</h3><span class="tag r">PII (fictional)</span></div><div class="doc" id="ed" style="margin-top:10px">${PII.map(x=>`<b>${x[1]}:</b> <span class="pii" data-c="${x[0]}">${esc(x[2])}</span><br>`).join('')}<b>Parent contact:</b> <span class="pii" data-c="phone">+971 55 000 0000</span><br><b>Uploaded:</b> Passport copy, Previous report card</div>
+<div class="row" style="margin-top:12px"><select id="em" style="width:auto"><option value="claude">Claude (sim)</option><option value="gemini">Gemini (sim)</option></select><button class="btn p" id="erun" data-act="erun">▶ Run admissions workflow</button></div></div>
+<div class="card"><h3>Workflow execution</h3><div style="display:grid;gap:6px;margin-top:10px">${ESTEPS.map((s,i)=>`<div class="step" id="es${i}"><b>${i+1}</b>${s}</div>`).join('')}</div></div></div><div id="eout" style="margin-top:16px"></div>`;
+ACT.erun=async()=>{const b=$('#erun');b.disabled=true;$$('.step').forEach(s=>s.className='step');$('#eout').innerHTML='';const doc=$('#ed');const model=$('#em').value;
+ await runSteps('es',8,650,async i=>{if(i===1)doc.classList.add('scan');if(i===2){$$('.pii',doc).forEach(x=>x.style.outline='1px solid #f87171')}if(i===3){doc.classList.remove('scan');for(const x of $$('.pii',doc)){const p=PII.find(q=>q[0]===x.dataset.c);x.className='tok';scr(x,p[3]);x.style.outline='';await sleep(160)}}});
+ log('Personal data anonymized','Student Admissions','n/a','Anonymization');log('Workflow executed','Student Admissions',model+' (sim)','AI processing');
+ $('#eout').innerHTML=`<div class="g g3"><div class="card" style="animation:pop .3s"><h3>Welcome letter (draft)</h3><div class="doc" id="eletter" contenteditable="false" style="margin-top:10px;min-height:0;line-height:1.6">Dear Parent/Guardian of [STUDENT_1],<br><br>We are delighted to offer a place in Grade 7 at Al Noor Heights Academy. Please submit the outstanding documents listed below by the date shown in your portal.<br><br>Warm regards,<br>Admissions Office</div><div class="row" style="margin-top:10px"><span class="tag w">AI-generated (simulated, ${model})</span></div></div>
+<div class="card" style="animation:pop .3s"><h3>Missing document checklist</h3><div style="display:grid;gap:8px;margin-top:10px"><div>✔ Passport copy</div><div>✔ Previous report card</div><div style="color:var(--warn)">✖ Immunization record</div><div style="color:var(--warn)">✖ Transfer certificate</div></div><h3 style="margin-top:16px">Summary</h3><p class="sm mut">Grade 7 applicant, 2 of 4 required documents received. Review status: awaiting staff.</p></div>
+<div class="card" style="animation:pop .3s"><h3>Review</h3><p class="mut sm" id="erev">Status: Ready for review</p><div style="display:grid;gap:8px;margin-top:12px"><button class="btn" data-act="eedit">Edit draft</button><button class="btn" data-act="emore">Request more information</button><button class="btn p" data-act="esend">Send for staff approval</button></div></div></div>`;b.disabled=false;{const L=$('#eletter');if(L){const h=L.innerHTML;typeHTML(L,h,13)}};toast('Workflow finished (simulated)','s');confetti()};
+ACT.eedit=()=>{const l=$('#eletter');const on=l.contentEditable==='true';l.contentEditable=on?'false':'true';l.style.outline=on?'':'1px solid var(--blue)';toast(on?'Edits kept':'Editing enabled')};
+ACT.emore=()=>{$('#erev').textContent='Status: More information requested (simulated email)';log('More information requested','Student Admissions','n/a','Human review')};
+ACT.esend=()=>{S.approvals.unshift({id:Date.now(),wf:'Student Admissions',cust:'Al Noor Heights Academy (fictional)',type:'Welcome letter',model:($('#em').value==='gemini'?'Gemini':'Claude')+' (sim)',time:now(),rev:'S. Omar',st:'Pending',cm:[]});log('Submitted for approval','Student Admissions',$('#em').value+' (sim)','Human review');notify('New admissions draft awaiting approval');shell();$('#erev').textContent='Status: Pending staff approval';toast('Sent to Approval Center','s')};
+
+/* finance */
+const FSTEPS=['Receive document','Extract information','Identify confidential fields','Anonymize sensitive data','Process using approved model','Generate structured summary','Route to authorized reviewer'];
+P.finance=()=>`<div class="head"><h1>Private Financial Document Intelligence.</h1><p>Meridian Capital (fictional investment firm).</p></div>${sample()}<div class="banner">Document analysis only. No investment advice, transactions or trading signals are generated.</div>
+<div class="g g6">${kpi('Received','48')}${kpi('Processed','41')}${kpi('Pending review',String(S.approvals.filter(a=>a.st==='Pending'&&a.wf.startsWith('Fin')).length))}${kpi('Summaries','39')}${kpi('Errors','2')}${kpi('Model','Gemini')}</div>
+<div class="g g2" style="margin-top:16px"><div class="card"><h3>Upload center</h3><div class="row" style="margin-top:12px">${['Financial Report','Company Document','Research File','Internal Report'].map(t=>`<button class="btn s" data-act="fup" data-t="${t}">+ ${t}</button>`).join('')}</div><div class="doc" id="fd" style="margin-top:12px"><span class="mut">Choose a sample document (fictional).</span></div></div><div class="card"><h3>AI processing</h3><div style="display:grid;gap:6px;margin-top:10px">${FSTEPS.map((s,i)=>`<div class="step" id="fs${i}"><b>${i+1}</b>${s}</div>`).join('')}</div></div></div><div id="fout" style="margin-top:16px"></div>`;
+ACT.fup=async t=>{const ty=t.dataset.t;$$('.step').forEach(s=>s.className='step');$('#fout').innerHTML='';const d=$('#fd');d.innerHTML=`<b>${ty} (fictional sample)</b><br>Client: <span class="pii">Orion Holdings Ltd</span><br>Account ref: <span class="pii">ACC-0000-0000</span><br>Revenue FY2025: 12.4M · Operating cost: 8.9M · Net margin: 11% (all fictional)`;d.classList.add('scan');
+ await runSteps('fs',7,600,async i=>{if(i===3){$$('.pii',d).forEach((x,k)=>{x.className='tok';scr(x,['[ENTITY_1]','[ACCOUNT_1]'][k])})}if(i===5)d.classList.remove('scan')});log('Document processed',ty,'Gemini (sim)','AI processing');
+ $('#fout').innerHTML=`<div class="g g2"><div class="card" style="animation:pop .3s"><h3>Document summary</h3><p class="mut" style="margin:8px 0 14px">[ENTITY_1] reports modest revenue growth with stable operating costs. Margin is slightly up year on year.</p><h3>Extracted figures</h3><table><tr><td>Revenue FY2025</td><td>12.4M</td></tr><tr><td>Operating cost</td><td>8.9M</td></tr><tr><td>Net margin</td><td>11%</td></tr></table></div><div class="card" style="animation:pop .3s"><h3>Observations & missing info</h3><ul class="mut" style="margin:8px 0 14px 18px"><li>Cost note referenced but not attached</li><li>FY2024 comparison table missing</li></ul><div class="row"><span class="tag w">Simulated output</span><span class="tag">Approval: Pending</span></div><button class="btn p" style="margin-top:14px" data-act="fsend" data-t="${ty}">Route to reviewer</button></div></div>`};
+ACT.fsend=t=>{S.approvals.unshift({id:Date.now(),wf:'Financial Doc Intelligence',cust:'Meridian Capital (fictional)',type:t.dataset.t+' summary',model:'Gemini (sim)',time:now(),rev:'R. Haddad',st:'Pending',cm:[]});log('Routed to reviewer','Financial Doc Intelligence','Gemini (sim)','Human review');notify('Financial summary awaiting review');shell();toast('Routed to Approval Center','s')};
+
+/* knowledge */
+P.knowledge=()=>`<div class="head"><h1>Your Company's Knowledge, Ready to Assist.</h1><p>Fictional documents, simulated answers. Sources shown depend on your role.</p></div>
+<div class="g g3" style="grid-template-columns:2fr 1fr"><div class="card"><div class="chat" id="kc"><div class="msg a">Ask a question about authorised company information (simulated).</div></div><div class="row" style="margin:10px 0">${['Summarize our latest HR policy','Find the customer onboarding procedure','Prepare a project status summary','Identify missing documents in a sample workflow'].map(q=>`<button class="btn s" data-act="kq" data-q="${q}">${q}</button>`).join('')}</div><div class="row"><input id="ki" placeholder="Ask..." style="flex:1"><button class="btn p" data-act="ksend">Send</button></div></div>
+<div><div class="card"><h3>Knowledge sources</h3><div style="display:grid;gap:8px;margin-top:10px">${DOCS.map(d=>{const ok=d[2].includes(S.role);return `<div class="sm ${ok?'':'mut'}">${ok?'📄':'🔒'} ${d[0]}<div class="mut">${d[1]}${ok?'':' · no access'}</div></div>`}).join('')}</div></div><div class="card" style="margin-top:16px"><h3>Saved answers</h3><div id="ksv" class="sm mut" style="margin-top:8px">${S.kbSaved.length?S.kbSaved.map(esc).join('<hr style="border:0;border-top:1px solid var(--line);margin:6px 0">'):'None yet.'}</div><h3 style="margin-top:14px">Search history</h3><div class="sm mut">${S.kbHist.map(esc).join('<br>')||'None yet.'}</div></div></div></div>`;
+ACT.kq=t=>{$('#ki').value=t.dataset.q;ACT.ksend()};
+ACT.ksend=async()=>{const q=$('#ki').value.trim();if(!q)return;$('#ki').value='';S.kbHist.unshift(q);const c=$('#kc');c.innerHTML+=`<div class="msg u">${esc(q)}</div><div class="msg a" id="kt"><div class="skel" style="width:200px"></div></div>`;c.scrollTop=1e5;await sleep(1000);const lq=q.toLowerCase();let ans,src,rev=false;
+ if(lq.includes('hr'))[ans,src]=['Leave requests go through the HR portal; managers approve within 3 working days. Remote-work days need manager sign-off.',[DOCS[0]]];else if(lq.includes('onboard'))[ans,src]=['Onboarding runs in four stages: account setup, kickoff call, data import, 30-day review.',[DOCS[1]]];else if(lq.includes('status')||lq.includes('project'))[ans,src]=['Project Atlas is in the testing phase. Two items are open: integration sign-off and user training.',[DOCS[2]]];else if(lq.includes('missing'))[ans,src]=['In the sample workflow, the approval step has no assigned reviewer and the notification template is absent.',[DOCS[1],DOCS[2]]];else if(lq.includes('incident')||lq.includes('security'))[ans,src]=['The runbook defines triage, containment and review steps.',[DOCS[3]]];else[ans,src]=['I could not find a matching document in the sample sources.',[]];
+ const allowed=src.filter(d=>d[2].includes(S.role));if(src.length&&!allowed.length){ans='Access denied: the sources for this answer are not permitted for your role.';log('Permission check failed','Knowledge Assistant','n/a','Access control','Denied')}else rev=true;
+ $('#kt').removeAttribute('id');c.lastElementChild.innerHTML=`${esc(ans)}${allowed.length?`<div class="sm mut" style="margin-top:8px">Sources: ${allowed.map(d=>d[0]).join('; ')} · Confidence: 82% (illustrative)</div><div class="row" style="margin-top:8px"><span class="tag w">Simulated answer</span>${rev?'<span class="tag">Review recommended</span>':''}<button class="btn s" data-act="ksave" data-a="${esc(ans)}">Save</button><button class="btn s" onclick="toast('Feedback recorded (local)')">👍</button><button class="btn s" onclick="toast('Feedback recorded (local)')">👎</button></div>`:''}`;c.scrollTop=1e5};
+ACT.ksave=t=>{S.kbSaved.unshift(t.dataset.a);$('#ksv').innerHTML=S.kbSaved.map(esc).join('<hr style="border:0;border-top:1px solid var(--line);margin:6px 0">');toast('Saved','s')};
+
+/* approvals */
+P.approvals=()=>{const c=s=>S.approvals.filter(a=>a.st===s).length;return `<div class="head"><h1>Review. Approve. Move Forward.</h1></div>
+<div class="g g4">${kpi('Pending',String(c('Pending')))}${kpi('Approved',String(c('Approved')))}${kpi('Rejected',String(c('Rejected')))}${kpi('Reviewers','2')}</div>
+<div class="tabs" style="margin-top:18px" id="atabs">${['All','Pending','Approved','Rejected','Changes requested'].map((t,i)=>`<button class="${i?'':'on'}" data-t="${t}">${t}</button>`).join('')}</div><div class="g g2" id="aq"></div>`};
+A.approvals=()=>{let f='All';const draw=()=>{$('#aq').innerHTML=S.approvals.filter(a=>f==='All'||a.st===f).map(a=>`<div class="card hv"><div class="row"><b>${a.wf}</b><span class="sp"></span><span class="tag ${a.st==='Approved'?'ok':a.st==='Rejected'?'r':a.st==='Pending'?'w':'c'}">${a.st}</span></div><div class="sm mut" style="margin:6px 0 10px">${a.cust}<br>${a.type} · ${a.model} · ${a.time} · Reviewer ${a.rev}</div><button class="btn s p" data-act="arev" data-id="${a.id}">Open review</button></div>`).join('')||'<p class="mut">Nothing here.</p>'};$('#atabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.t;$$('#atabs button').forEach(x=>x.classList.toggle('on',x===b));draw()};draw()};
+ACT.arev=t=>{const a=S.approvals.find(x=>x.id==t.dataset.id);const rv=['admin','rev'].includes(S.role);modal(`<div class="row"><h2>${a.wf}</h2><span class="sp"></span><span class="tag">${a.st}</span><button class="btn s" onclick="closeM()">✕</button></div><p class="sm mut">${a.cust} · ${a.type} · ${a.model}</p>
+<div class="g g3" style="margin:14px 0"><div><h3>Original (restricted)</h3><div class="doc" style="min-height:0;font-size:12px">Layla ... <span class="pii">784-2012-0000000-0</span> (fictional)${rv?'':'<br><span class="tag r">Hidden for your role</span>'}</div></div><div><h3>Anonymized input</h3><div class="doc" style="min-height:0;font-size:12px"><span class="tok">[STUDENT_1]</span> <span class="tok">[EMIRATES_ID_1]</span></div></div><div><h3>AI output (simulated)</h3><div class="doc" style="min-height:0;font-size:12px">Draft prepared for [STUDENT_1].</div></div></div>
+<h3>Workflow history</h3><div class="sm mut" style="margin:6px 0 12px">Upload → Anonymize → AI draft → Review</div><h3>Comments</h3><div class="sm" id="acm" style="margin:6px 0">${a.cm.map(c=>`<div>💬 ${esc(c)}</div>`).join('')||'<span class="mut">No comments.</span>'}</div><div class="row"><input id="ain" placeholder="Add reviewer comment..." style="flex:1"><button class="btn s" data-act="acom" data-id="${a.id}">Add</button></div>
+<div class="row" style="margin-top:16px">${rv?`<button class="btn ok" data-act="adec" data-id="${a.id}" data-s="Approved">Approve</button><button class="btn" data-act="adec" data-id="${a.id}" data-s="Changes requested">Request changes</button><button class="btn bad" data-act="adec" data-id="${a.id}" data-s="Rejected">Reject</button>`:'<span class="tag w">Your role can view but not decide</span>'}</div>`)};
+ACT.acom=t=>{const a=S.approvals.find(x=>x.id==t.dataset.id),v=$('#ain').value.trim();if(!v)return;a.cm.push(v);$('#acm').innerHTML=a.cm.map(c=>`<div>💬 ${esc(c)}</div>`).join('');$('#ain').value=''};
+ACT.adec=t=>{const a=S.approvals.find(x=>x.id==t.dataset.id);a.st=t.dataset.s;log('Approval '+a.st.toLowerCase(),a.wf,a.model,'Human review');notify(a.wf+': '+a.st);closeM();shell();toast(a.st,a.st==='Rejected'?'e':'s');go('approvals')};
+
+/* governance */
+P.governance=()=>{const f=S.audit.filter(a=>a[6]!=='Success').length;return `<div class="head"><h1>Visibility Across Every AI Workflow.</h1></div>${sample()}<div class="banner">No certifications or regulatory compliance are claimed. Controls shown are demonstration UI only.</div>
+<div class="g g6">${kpi('Active workflows','12')}${kpi('Anonymization events',String(40+S.audit.filter(a=>a[2].includes('anonym')).length))}${kpi('Approval records',String(S.approvals.length))}${kpi('Failed runs','3')}${kpi('Policy exceptions',String(f))}${kpi('Open alerts','2')}</div>
+<div class="g g2" style="margin-top:16px"><div class="card"><div class="row"><h3>Audit log</h3><span class="sp"></span><select id="af" style="width:auto"><option>All</option><option>Success</option><option>Denied</option></select></div><div style="overflow:auto;max-height:360px"><table id="at"></table></div></div>
+<div><div class="card"><h3>Policy configuration</h3><div style="display:grid;gap:12px;margin-top:12px">${['Sensitive data rules','Approved models only','Workflow permissions','Mandatory human review','Retention: 90 days','User access reviews'].map((p,i)=>`<div class="row"><span>${p}</span><span class="sp"></span><button class="sw ${i!==5?'on':''}" data-act="pol" data-p="${p}"></button></div>`).join('')}</div></div>
+<div class="card" style="margin-top:16px"><h3>Security events</h3><div style="display:grid;gap:8px;margin-top:10px">${[['Unusual workflow activity','w'],['Failed permission check','r'],['Missing approval','w'],['Anonymization error','r'],['Configuration change','c']].map(e=>`<div class="row"><span class="tag ${e[1]}">${e[0]}</span></div>`).join('')}</div></div></div></div>`};
+A.governance=()=>{const d=()=>{const f=$('#af').value;$('#at').innerHTML='<tr><th>Time</th><th>User</th><th>Action</th><th>Workflow</th><th>Model</th><th>Stage</th><th>Result</th></tr>'+S.audit.filter(a=>f==='All'||a[6]===f).map(a=>`<tr class="hv">${a.map((c,i)=>i===6?`<td><span class="tag ${c==='Success'?'ok':'r'}">${c}</span></td>`:`<td>${esc(c)}</td>`).join('')}</tr>`).join('')};$('#af').onchange=d;d()};
+ACT.pol=t=>{t.classList.toggle('on');log('Policy changed: '+t.dataset.p,'Workspace','n/a','Configuration');toast('Policy updated (demo)');A.governance()};
+
+/* deploy */
+const TL=['Discovery','Solution Design','Data Integration','Privacy Configuration','Workflow Development','Testing','Client Approval','Deployment','Handover'];
+const CK=['Customer requirements confirmed','Data sources configured','Models selected','Workflow tested','Permissions reviewed','Client approval completed','Documentation delivered'];
+P.deploy=()=>`<div class="head"><h1>From AI Configuration to Enterprise Deployment.</h1></div>${sample()}
+<div class="g g3">${[['Al Noor Heights Academy','Education','Student Admissions','Private Cloud',5],['Meridian Capital','Financial Services','Financial Doc Intelligence','Hybrid',3],['Orbit Logistics','Enterprise Operations','Knowledge Assistant','Cloud',7]].map((c,i)=>`<div class="card hv" data-act="dsel" data-i="${i}" style="cursor:pointer"><span class="tag c">${c[1]}</span><h3 style="margin:10px 0 4px">${c[0]} (fictional)</h3><p class="sm mut">${c[2]} · ${c[3]}</p><div class="bar" style="margin:12px 0 6px"><i style="width:${c[4]/9*100}%"></i></div><span class="sm mut">Stage ${c[4]} of 9: ${TL[c[4]-1]}</span></div>`).join('')}</div>
+<div class="card" style="margin-top:16px"><h3>Implementation timeline</h3><div class="row" style="margin-top:12px">${TL.map((t,i)=>`<span class="tag ${i<4?'ok':i===4?'b':''}">${i+1}. ${t}</span>`).join('')}</div></div>
+<div class="g g2" style="margin-top:16px"><div class="card"><h3>Deployment options (configurable, not live infrastructure)</h3><div class="g g2" style="margin-top:12px">${['Cloud','Private Cloud','On-Premises','Hybrid'].map(o=>`<div class="card hv" data-act="dopt" data-o="${o}" style="cursor:pointer;padding:12px"><b>${o}</b><div class="sm mut">Planning option</div></div>`).join('')}</div></div>
+<div class="card"><h3>Implementation checklist</h3><div style="display:grid;gap:10px;margin:12px 0">${CK.map((c,i)=>`<label class="row" style="margin:0;color:var(--tx);font-size:14px"><input type="checkbox" style="width:auto" data-act="dchk" data-i="${i}" ${S.chk[i]?'checked':''}> ${c}</label>`).join('')}</div><div class="bar"><i id="dbar" style="width:${Object.values(S.chk).filter(Boolean).length/7*100}%"></i></div></div></div>`;
+ACT.dsel=t=>toast('Customer workspace opened (independent demo state)');
+ACT.dopt=t=>toast(t.dataset.o+' selected as planning option (no infrastructure created)');
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.act==='dchk'){S.chk[t.dataset.i]=t.checked;$('#dbar').style.width=Object.values(S.chk).filter(Boolean).length/7*100+'%'}});
+
+/* analytics */
+P.analytics=()=>`<div class="head"><h1>AI Operations Analytics</h1></div>${sample()}<div class="row" style="margin-bottom:14px">${[['days','Date',['7','30','90']],['cust','Customer',['All','Al Noor Heights','Meridian Capital','Orbit Logistics']],['ind','Industry',['All','Education','Financial Services','Enterprise Operations']],['model','Model',['All','Claude','ChatGPT','Gemini']]].map(f=>`<div><label style="margin:0 0 3px">${f[1]}</label><select data-f="${f[0]}" style="width:auto">${f[2].map(o=>`<option ${String(S.filters[f[0]])===o?'selected':''}>${o}</option>`).join('')}</select></div>`).join('')}<span class="sp"></span><button class="btn" data-act="xpdf">Export PDF</button><button class="btn" data-act="xcsv">Export CSV</button><button class="btn" data-act="xrep">Customer report</button></div><div id="an"></div>`;
+function anData(){const f=S.filters,k=(f.ind==='All'?1:.45)*(f.cust==='All'?1:.4)*(f.model==='All'?1:.5)*(+f.days/30);const r=seeded(f.days*3+f.ind.length+f.cust.length+f.model.length);const n=Math.max(6,Math.min(14,+f.days===7?7:+f.days===30?10:14));return{k,exec:Array.from({length:n},()=>Math.round((60+r()*80)*k)),fail:Array.from({length:n},()=>Math.round(r()*6*k)),lbl:Array.from({length:n},(_,i)=>'P'+(i+1))}}
+A.analytics=()=>{$$('[data-f]').forEach(s=>s.onchange=()=>{S.filters[s.dataset.f]=s.value;draw()});draw();function draw(){const d=anData(),sum=a=>a.reduce((x,y)=>x+y,0);S.lastCsv=d;$('#an').innerHTML=`<div class="g g6">${kpi('Executions',String(sum(d.exec)))}${kpi('Docs processed',String(Math.round(sum(d.exec)*3.1)))}${kpi('Approval rate','92%')}${kpi('Failed runs',String(sum(d.fail)))}${kpi('Top model','Claude')}${kpi('Avg time',(1.6+d.k*.1).toFixed(1)+'s')}</div>
+<div class="g g3" style="margin-top:16px"><div class="card"><h3>Executions over time</h3>${line(d.exec,d.lbl)}</div><div class="card"><h3>Model distribution</h3><div style="margin-top:12px">${donut([['Claude',42],['ChatGPT',28],['Gemini',24],['Private',6]])}</div></div><div class="card"><h3>Documents by industry</h3>${bars([Math.round(420*d.k),Math.round(380*d.k),Math.round(510*d.k)],['Edu','Fin','Ops'],'#a78bfa')}</div><div class="card"><h3>Approval activity</h3>${bars(d.exec.slice(0,6).map(v=>Math.round(v/5)),d.lbl.slice(0,6),'#34d399')}</div><div class="card"><h3>Failure trend</h3>${line(d.fail,d.lbl,'#f87171')}</div><div class="card"><h3>Application usage</h3>${bars([60,45,30,25],['Studio','Builder','Review','Gov'],'#22d3ee')}</div></div>`;animateCounts()}};
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+ACT.xcsv=()=>{const d=S.lastCsv||anData();dl('sample-analytics.csv','period,executions,failures (SAMPLE DATA)\n'+d.lbl.map((l,i)=>`${l},${d.exec[i]},${d.fail[i]}`).join('\n'),'text/csv');toast('CSV exported (sample data)','s')};
+ACT.xpdf=()=>{toast('Opening print dialog: choose "Save as PDF"');setTimeout(()=>window.print(),400)};
+ACT.xrep=()=>modal(`<h2>Customer report (sample)</h2><div class="doc" style="min-height:0"><b>Al Noor Heights Academy (fictional)</b><br>Period: last ${S.filters.days} days<br>Executions: ${(S.lastCsv||anData()).exec.reduce((a,b)=>a+b,0)} · Approval rate 92%<br><span class="mut">Sample data only. No verified performance claims.</span></div><button class="btn" style="margin-top:14px" onclick="closeM()">Close</button>`);
+
+
+/* ===== v2 polish: effects & overrides ===== */
+function scr(el,txt,ms=520){const ch='ABCDEF0123456789#$%&*';const t0=performance.now();el.classList.add('scr');(function f(){const k=Math.min(1,(performance.now()-t0)/ms);if(k<1&&document.body.contains(el)){el.textContent=txt.split('').map((c,i)=>i<k*txt.length?c:ch[Math.random()*ch.length|0]).join('');requestAnimationFrame(f)}else{el.textContent=txt;el.classList.remove('scr')}})()}
+async function typeHTML(el,html,sp=14){if(!el)return;let i=0;while(i<html.length){if(!document.body.contains(el))return;if(html[i]==='<'){const j=html.indexOf('>',i);i=j<0?i+1:j+1}else if(html[i]==='&'){const j=html.indexOf(';',i);i=j<0?i+1:j+1}else i++;el.innerHTML=html.slice(0,i)+'<span class="caret"></span>';await sleep(sp)}el.innerHTML=html}
+function confetti(){const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:200';c.width=innerWidth;c.height=innerHeight;document.body.append(c);const x=c.getContext('2d'),cols=['#3b82f6','#22d3ee','#34d399','#a78bfa','#fbbf24'];const Q=Array.from({length:150},()=>({x:innerWidth/2,y:innerHeight*.62,vx:(Math.random()-.5)*18,vy:-Math.random()*17-4,s:5+Math.random()*6,c:cols[Math.random()*5|0],r:Math.random()*6}));let t=0;(function f(){x.clearRect(0,0,c.width,c.height);Q.forEach(p=>{p.vy+=.36;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++t<120)requestAnimationFrame(f);else c.remove()})()}
+function toast(m,t=''){const d=document.createElement('div');d.className='toast '+t;d.innerHTML=`<span>${t==='e'?'⚠':t==='s'?'✔':'ℹ'}</span><span>${esc(m)}</span><i class="tbar"></i>`;$('#toasts').append(d);setTimeout(()=>{d.style.opacity=0;d.style.transform='translateX(30px)';setTimeout(()=>d.remove(),320)},3200)}
+function notify(t){S.notifs.unshift({t,r:false});setTimeout(()=>{const b=$('.top .btn.s');b&&b.classList.add('bell','shake')},60)}
+function reveal(){const els=$$('.page .card:not(.rv),.page .head,.page .banner,.page .tabs,.page .hero>*,.page .marq,.page .flowl>div').filter(e=>!e.closest('.modal'));els.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=Math.min(i,14)*55+'ms'});const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const e=en.target;e.classList.add('in');io.unobserve(e);setTimeout(()=>{e.classList.add('done');e.style.transitionDelay=''},950)}}),{threshold:.05});els.forEach(e=>io.observe(e))}
+function kpi(l,v,d=''){const r=seeded(l.length*13+v.length*7);let y=18;const pts=Array.from({length:10},(_,i)=>{y=Math.max(4,Math.min(26,y+(r()-.45)*9));return [i*12,y]});const p=pts.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1].toFixed(1)).join('');return `<div class="card kpi"><div class="mut sm">${l}</div><div class="v" data-count="${v}">${v}</div><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="d">${d}</span><svg class="spk" viewBox="0 0 108 30"><path d="${p}"/></svg></div></div>`}
+let gid=0;
+function line(d,labels,c='#22d3ee',h=150){const w=420,m=24,mx=Math.max(...d,1)*1.15,x=i=>m+i*(w-2*m)/(d.length-1),y=v=>h-18-(v/mx)*(h-34),id='lg'+(gid++);const pth=d.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+ return `<svg class="ch" viewBox="0 0 ${w} ${h}" style="--c:${c};width:100%"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".38"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>${[0,1,2,3].map(k=>`<line x1="${m}" x2="${w-m}" y1="${16+k*(h-34)/3}" y2="${16+k*(h-34)/3}" stroke="#233252" stroke-dasharray="3 5"/>`).join('')}<path class="ar" d="${pth}L${x(d.length-1)} ${h-18}L${x(0)} ${h-18}Z" fill="url(#${id})"/><path class="ln" d="${pth}"/>${d.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${c}" stroke="#0c1426" stroke-width="2"><title>${labels[i]}: ${v} (sample data)</title></circle>`).join('')}${labels.map((l,i)=>i%Math.ceil(d.length/6)==0?`<text x="${x(i)}" y="${h-3}" text-anchor="middle">${l}</text>`:'').join('')}</svg>`}
+function bars(d,labels,c='#3b82f6',h=150){const w=420,mx=Math.max(...d,1)*1.15,bw=(w-30)/d.length-8,id='bg'+(gid++);
+ return `<svg class="ch" viewBox="0 0 ${w} ${h}" style="width:100%"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".35"/></linearGradient></defs>${d.map((v,i)=>{const bh=v/mx*(h-34);return `<rect class="b" style="animation-delay:${i*70}ms" x="${20+i*(bw+8)}" y="${h-18-bh}" width="${bw}" height="${bh}" rx="5" fill="url(#${id})"><title>${labels[i]}: ${v} (sample data)</title></rect><text x="${20+i*(bw+8)+bw/2}" y="${h-4}" text-anchor="middle">${labels[i]}</text>`}).join('')}</svg>`}
+function donut(items){const cols=['#3b82f6','#22d3ee','#a78bfa','#34d399'],tot=items.reduce((a,b)=>a+b[1],0);let a0=0;const R=52,C=2*Math.PI*R;
+ return `<div class="row"><svg class="chd" viewBox="0 0 140 140" width="140">${items.map((it,i)=>{const f=it[1]/tot,off=a0;a0+=f;return `<circle style="animation-delay:${i*150}ms" cx="70" cy="70" r="${R}" fill="none" stroke="${cols[i%4]}" stroke-width="16" stroke-linecap="butt" stroke-dasharray="${(f*C-2).toFixed(1)} ${C}" stroke-dashoffset="${-off*C}" transform="rotate(-90 70 70)"><title>${it[0]}: ${Math.round(f*100)}% (sample data)</title></circle>`}).join('')}<text x="70" y="68" text-anchor="middle" fill="#e8eefb" font-size="15" font-weight="700">Share</text><text x="70" y="84" text-anchor="middle" fill="#8b9bbd" font-size="9">sample</text></svg><div class="leg" style="flex-direction:column;gap:6px">${items.map((it,i)=>`<span style="--c:${cols[i%4]}">${it[0]} ${Math.round(it[1]/tot*100)}%</span>`).join('')}</div></div>`}
+function wires(){const w=$('#wires');if(!w)return;let i=0;w.innerHTML=S.edges.map(([a,b])=>{const A=S.nodes.find(n=>n.id===a),B=S.nodes.find(n=>n.id===b);if(!A||!B)return'';const x1=A.x+150,y1=A.y+26,x2=B.x,y2=B.y+26,mx=(x1+x2)/2,d=`M${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;i++;return `<path class="flow" d="${d}"/><circle r="3.5" fill="#22d3ee" style="filter:drop-shadow(0 0 4px #22d3ee)"><animateMotion dur="${1.8+(i%3)*.4}s" repeatCount="indefinite" path="${d}"/></circle>`}).join('')}
+const _wfrun=ACT.wfrun;ACT.wfrun=async t=>{const w=$('#wires');w&&w.classList.add('hot');await _wfrun(t);w&&w.classList.remove('hot')};
+const _mcmp=ACT.mcmp;ACT.mcmp=async()=>{await _mcmp();$$('#cmp p').forEach(p=>typeHTML(p,p.innerHTML,16))};
+const _ksend=ACT.ksend;ACT.ksend=async()=>{await _ksend();const m=$('#kc')&&$('#kc').lastElementChild;if(m&&m.classList.contains('a')&&m.querySelector('.tag'))typeHTML(m,m.innerHTML,6)};
+const _adec=ACT.adec;ACT.adec=t=>{_adec(t);if(t.dataset.s==='Approved')confetti()};
+const _wdone=ACT.wdone;ACT.wdone=async()=>{await _wdone();confetti()};
+const _esend=ACT.esend;ACT.esend=t=>{_esend(t);confetti()};
+
+function heroSvg(){const src=[['Documents',30],['CRM',130],['Email',230]],mod=[['Claude',30],['ChatGPT',130],['Gemini',230]];
+ const paths=[...src.map(s=>`M130 ${s[1]+20} C 170 ${s[1]+20}, 150 170, 195 170`),...mod.map(m=>`M285 170 C 320 170, 300 ${m[1]+20}, 335 ${m[1]+20}`),'M240 200 L240 268'];
+ const box=(x,y,w,t,c='#16223b')=>`<g><rect x="${x}" y="${y}" width="${w}" height="40" rx="11" fill="${c}" stroke="#2c4272"/><circle cx="${x+15}" cy="${y+20}" r="4.5" fill="#22d3ee"><animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle><text x="${x+28}" y="${y+25}" fill="#e8eefb" font-size="12.5">${t}</text></g>`;
+ return `<svg viewBox="0 0 470 330" style="width:100%"><defs><linearGradient id="hg" x1="0" x2="1"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><radialGradient id="hr"><stop stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs>
+ ${paths.map((d,i)=>`<path id="hp${i}" d="${d}" fill="none" stroke="url(#hg)" stroke-width="1.6" stroke-dasharray="5 6" opacity=".7"><animate attributeName="stroke-dashoffset" from="0" to="-22" dur="1s" repeatCount="indefinite"/></path><circle r="3.6" fill="#22d3ee" style="filter:drop-shadow(0 0 5px #22d3ee)"><animateMotion dur="${1.9+(i%3)*.3}s" begin="${i*.35}s" repeatCount="indefinite"><mpath href="#hp${i}"/></animateMotion></circle>`).join('')}
+ <circle cx="240" cy="170" r="60" fill="url(#hr)"><animate attributeName="r" values="46;66;46" dur="3s" repeatCount="indefinite"/></circle>
+ ${src.map(s=>box(10,s[1],120,s[0])).join('')}
+ <g><rect x="195" y="140" width="90" height="60" rx="14" fill="#10305e" stroke="#22d3ee"/><text x="240" y="167" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Anonymize</text><text x="240" y="184" text-anchor="middle" fill="#22d3ee" font-size="10">[TOKEN_1]</text></g>
+ ${mod.map(m=>box(335,m[1],125,m[0])).join('')}
+ ${box(180,270,120,'Human approval','#12342f')}</svg>`}
+P.landing=()=>`
+<section class="herowrap"><canvas id="pc"></canvas><div class="hero"><div>
+<span class="pill"><i class="dot"></i>Product Concept by Profi Stack</span>
+<h1 style="font-size:52px">Turn Enterprise Data Into <span class="grad">Intelligent Workflows.</span></h1>
+<p class="mut" style="margin:16px 0 10px;font-size:16px;max-width:540px">Design, automate and deploy secure AI-powered business solutions using your preferred AI models and enterprise systems.</p>
+<p style="font-size:18px;margin-bottom:26px;min-height:28px">Built for <b class="grad" id="rot"></b><span class="caret"></span></p>
+<div class="row"><button class="btn p" data-go="library">Explore AI Solutions</button><button class="btn" data-go="builder">Build a Workflow</button><button class="btn" data-act="tour">▶ Guided demo journey</button></div>
+<p class="sm mut" style="margin-top:20px">From Private AI Infrastructure to Practical Enterprise Intelligence. <span style="color:#6f81a8">Press Ctrl K to jump anywhere.</span></p></div>
+<div><div class="floaty card" style="padding:12px">${heroSvg()}<div class="row" style="justify-content:center;margin-top:4px"><span class="tag w">Simulated flow</span></div></div></div></div></section>
+<div class="g g4" style="margin:6px 0 30px">${[['Solution templates','12'],['Model slots','4'],['Workflow node types','12'],['Demo screens','15']].map(s=>`<div class="card kpi" style="text-align:center"><div class="v" data-count="${s[1]}" style="font-size:34px">${s[1]}</div><div class="sm mut">${s[0]} in this prototype</div></div>`).join('')}</div>
+<div class="marq"><div>${[1,2].map(()=>['CLAUDE','CHATGPT','GEMINI','PRIVATE MODEL','MICROSOFT 365','GOOGLE WORKSPACE','SLACK','SALESFORCE','HR SYSTEMS','ERP','DOCUMENT STORAGE','EMAIL'].map(x=>`<span>${x}</span>`).join('<span>◆</span>')).join('<span>◆</span>')}</div></div>
+<div class="g g2" style="align-items:center;margin-bottom:34px"><div><span class="tag c">Privacy first</span><h2 style="font-size:28px;margin:12px 0">Protect sensitive data before AI processing.</h2><p class="mut">Detect and mask identifiers, run the model on tokens only, and let authorized reviewers restore values when needed. Simulated here with fictional data.</p><button class="btn p" style="margin-top:16px" data-go="privacy">Open privacy studio</button></div><div class="card"><div class="sm mut" style="margin-bottom:8px">Live masking preview (fictional)</div><div class="mm" id="mm"></div></div></div>
+<div class="g g3">${[['Education AI Automation','Education','Private admissions processing with masking and staff approval.','education'],['Financial Services AI','Financial Services','Secure document intelligence with reviewer routing and audit trail.','finance'],['Enterprise AI Operations','Enterprise Operations','Permission-aware knowledge assistant and workflow automation.','knowledge']].map(c=>`<div class="card hv" data-go="${c[3]}" style="cursor:pointer"><span class="tag c">${c[1]}</span><h2 style="margin:12px 0 6px">${c[0]}</h2><p class="mut">${c[2]}</p><p class="sm" style="margin-top:12px;color:var(--cyan)">Open demo →</p></div>`).join('')}</div>
+<div class="head" style="margin-top:46px"><h2>How the platform works</h2></div>
+<div class="g g4 flowl">${['Choose a solution','Connect and protect data','Select models and build','Review, approve, deploy'].map((t,i)=>`<div class="card hv"><div class="snum">${i+1}</div><h3 style="margin-bottom:4px">${t}</h3><p class="sm mut">${['Start from an industry template.','Configure anonymization before AI processing.','Route tasks across multiple models.','Human approval, audit, monitoring.'][i]}</p></div>`).join('')}</div>
+<div class="head" style="margin-top:46px"><h2>What is existing vs. proposed</h2><p>The concept separates the host platform's capabilities from the proposed implementation layer.</p></div>
+<div class="g g2"><div class="card hv"><span class="tag b">Existing NodeShift capabilities (as publicly described)</span><ul class="mut" style="margin:12px 0 0 18px;line-height:2"><li>Private AI infrastructure and deployment options</li><li>Multi-model access</li><li>Sensitive data anonymization</li><li>Governance and connectors</li></ul></div><div class="card hv"><span class="tag c">Proposed by Profi Stack (this concept)</span><ul class="mut" style="margin:12px 0 0 18px;line-height:2"><li>Industry-specific workflow templates</li><li>Implementation wizard and workflow builder</li><li>Customer-specific demos and approval flows</li><li>Delivery and handover tooling</li></ul></div></div>
+<div class="card cta" style="margin-top:46px;text-align:center;padding:48px 24px"><h2 style="font-size:26px;max-width:760px;margin:auto">NodeShift provides the AI infrastructure. Profi Stack helps turn it into practical, industry-specific enterprise applications.</h2><div class="row" style="justify-content:center;margin-top:22px"><button class="btn p" data-act="tour">▶ Start guided demo</button><button class="btn" data-go="dashboard">Open the workspace</button></div></div>`;
+A.landing=()=>{particles();rotator();maskLoop()};
+function particles(){const c=$('#pc');if(!c)return;const x=c.getContext('2d');let w,h,Q=[],m={x:-999,y:-999};const rs=()=>{const b=c.parentElement.getBoundingClientRect();w=c.width=b.width;h=c.height=b.height;Q=Array.from({length:Math.min(80,Math.floor(w/15))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45}))};rs();addEventListener('resize',rs);c.parentElement.onmousemove=e=>{const b=c.getBoundingClientRect();m.x=e.clientX-b.left;m.y=e.clientY-b.top};
+ (function loop(){if(!document.body.contains(c))return;x.clearRect(0,0,w,h);Q.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;const dm=Math.hypot(p.x-m.x,p.y-m.y)||1;if(dm<130){p.x+=(p.x-m.x)/dm*1.4;p.y+=(p.y-m.y)/dm*1.4}x.fillStyle='#22d3ee99';x.beginPath();x.arc(p.x,p.y,1.8,0,7);x.fill();for(let j=i+1;j<Q.length;j++){const q=Q[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<115){x.strokeStyle=`rgba(59,130,246,${.28*(1-d/115)})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});requestAnimationFrame(loop)})()}
+async function rotator(){const el=$('#rot');const W=['student admissions','financial documents','internal knowledge','human approvals'];let i=0;while(document.body.contains(el)){const w=W[i++%W.length];for(let k=1;k<=w.length&&document.body.contains(el);k++){el.textContent=w.slice(0,k);await sleep(55)}await sleep(1500);for(let k=w.length;k>=0&&document.body.contains(el);k--){el.textContent=w.slice(0,k);await sleep(26)}}}
+async function maskLoop(){const el=$('#mm');while(document.body.contains(el)){el.innerHTML='Layla Al Mansoori<br>ID <span class="pii">784-2012-0000000-0</span><br>Phone <span class="pii">+971 50 000 0000</span>';await sleep(1800);const sp=$$('.pii',el),tk=['[EMIRATES_ID_1]','[PHONE_1]'];for(let k=0;k<sp.length;k++){sp[k].className='tok';scr(sp[k],tk[k]);await sleep(600)}await sleep(2400)}}
+function ring(p,l,c){return `<div style="text-align:center"><svg viewBox="0 0 80 80" width="96"><circle cx="40" cy="40" r="34" fill="none" stroke="#1a2744" stroke-width="7"/><circle class="rg" cx="40" cy="40" r="34" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(p*2.136).toFixed(1)} 214" transform="rotate(-90 40 40)"/><text x="40" y="45" text-anchor="middle" fill="#e8eefb" font-size="16" font-weight="700">${p}%</text></svg><div class="sm mut">${l}</div></div>`}
+const _dash=P.dashboard;P.dashboard=()=>_dash().replace('<div class="row" style="margin:18px 0">',`<div class="g g2" style="margin:18px 0"><div class="card"><h3>Operational health <span class="tag w">sample</span></h3><div class="row" style="justify-content:space-around;margin-top:14px">${ring(98,'Data masked','#22d3ee')}${ring(91,'Review on time','#3b82f6')}${ring(74,'Automation rate','#a78bfa')}</div></div><div class="card"><div class="row"><h3>Live activity</h3><span class="tag w">simulated stream</span><span class="sp"></span><i class="dot"></i></div><div id="feed" style="display:grid;gap:8px;margin-top:12px"></div></div></div><div class="row" style="margin:18px 0">`);
+A.dashboard=()=>{const ev=['New document uploaded (Education)','Personal data anonymized (Finance)','Workflow executed (Admissions)','AI draft prepared (simulated)','Human approval completed','Knowledge index refreshed'];let n=0;let iv;const add=()=>{const f=$('#feed');if(!f){clearInterval(iv);return}const d=document.createElement('div');d.className='feedi';d.innerHTML=`<span class="tag">${now()}</span> ${ev[n++%ev.length]}`;f.prepend(d);while(f.children.length>5)f.lastChild.remove()};iv=setInterval(add,2600);add();add()};
+function palette(){const items=NAV.flatMap(g=>g[1]);modal(`<input id="cpi" placeholder="Jump to a screen..."><div id="cpl" style="margin-top:12px;display:grid;gap:6px"></div>`);const d=()=>{const q=$('#cpi').value.toLowerCase();$('#cpl').innerHTML=items.filter(n=>n[1].toLowerCase().includes(q)).map(n=>`<button class="nav" data-go="${n[0]}">${n[2]} ${n[1]}</button>`).join('')};$('#cpi').oninput=d;$('#cpi').onkeydown=e=>{if(e.key==='Enter'){const f=$('#cpl .nav');f&&f.click()}};d();setTimeout(()=>$('#cpi').focus(),60)}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette()}if(e.key==='Escape')closeM()});
+document.addEventListener('mousemove',e=>{const g=$('#cg');if(g){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'}const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)/2,i=document.createElement('i');i.className='rip';i.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.append(i);setTimeout(()=>i.remove(),650)});
+addEventListener('scroll',()=>{const h=document.documentElement;$('#sp').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'});
+
+/* boot */
+go('landing');
+</script>
+</body>
+</html>
